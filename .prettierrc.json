@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json.schemastore.org/prettierrc",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "useTabs": false,
+  "semi": false,
+  "singleQuote": true,
+  "quoteProps": "as-needed",
+  "trailingComma": "all",
+  "arrowParens": "always",
+  "endOfLine": "lf",
+  "htmlWhitespaceSensitivity": "css",
+  "vueIndentScriptAndStyle": false,
+  "proseWrap": "preserve",
+  "overrides": [
+    {
+      "files": "slides/**/*.md",
+      "options": {
+        "parser": "slidev",
+        "plugins": ["prettier-plugin-slidev"],
+        "embeddedLanguageFormatting": "off"
+      }
+    }
+  ]
+}

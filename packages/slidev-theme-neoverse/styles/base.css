@@ -1,0 +1,241 @@
+html,
+body,
+#app,
+#page-root,
+#slide-container.slidev-slide-container,
+.slidev-page {
+  background: var(--neoverse-slide-canvas);
+}
+
+/* Slidev chrome (nav controls) inherits the root text color; keep it theme
+   aware so the page counter and icons stay readable in both schemas. */
+body,
+#app {
+  color: var(--neoverse-color-text-primary);
+}
+
+.slidev-layout {
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  /* Slidev's own `h-full` base rule is dropped when theme styles are composed,
+     so the fill contract is asserted here: layouts must span the full slide. */
+  height: 100%;
+  background: var(--neoverse-slide-canvas);
+  color: var(--neoverse-color-text-primary);
+  font-family: var(--neoverse-font-family-sans);
+  font-size: var(--neoverse-slide-body-size);
+  padding: var(--neoverse-slide-padding-y) var(--neoverse-slide-padding-x);
+}
+
+.slidev-layout :is(h1, h2, h3, p):not(.neoverse-shared-content *) {
+  margin: 0 0 18px;
+}
+
+.slidev-layout :is(h1, h2, h3):not(.neoverse-shared-content *) {
+  font-weight: var(--neoverse-font-weight-semibold);
+}
+
+/* Headings ------------------------------------------------------------- */
+
+.slidev-layout h1:not(.neoverse-shared-content *),
+.slidev-layout h2:not(.neoverse-shared-content *),
+.slidev-layout h3:not(.neoverse-shared-content *) {
+  color: var(--neoverse-color-text-primary);
+  font-family: var(--neoverse-typography-display-font-family);
+  text-wrap: balance;
+}
+
+.slidev-layout h1:not(.neoverse-shared-content *) {
+  font-size: var(--neoverse-slide-title-size);
+  line-height: var(--neoverse-slide-title-leading);
+  letter-spacing: var(--neoverse-typography-display-md-letter-spacing);
+}
+
+.slidev-layout h2:not(.neoverse-shared-content *) {
+  font-size: var(--neoverse-slide-subtitle-size);
+  line-height: var(--neoverse-slide-subtitle-leading);
+  letter-spacing: var(--neoverse-typography-display-md-letter-spacing);
+}
+
+.slidev-layout h3:not(.neoverse-shared-content *) {
+  font-size: 1.22rem;
+  line-height: 1.35;
+  letter-spacing: var(--neoverse-letter-spacing-tight);
+}
+
+/* Accent emphasis on highlighted words inside display headings.
+   The Neoverse stack ships `wght` axes only — there is no italic face, so any
+   italic here would be a synthesized oblique. Synthetic slant is unacceptable
+   for CJK glyphs, so emphasis is carried by color and weight instead. */
+.slidev-layout :is(h1, h2, h3) em:not(.neoverse-shared-content *) {
+  color: var(--neoverse-slide-accent);
+  font-style: normal;
+  font-weight: var(--neoverse-font-weight-semibold);
+}
+
+/* Body copy ------------------------------------------------------------- */
+
+.slidev-layout p:not(.neoverse-shared-content *),
+.slidev-layout li:not(.neoverse-shared-content *) {
+  color: var(--neoverse-color-text-secondary);
+  line-height: var(--neoverse-slide-body-leading);
+  text-wrap: pretty;
+}
+
+.slidev-layout strong:not(.neoverse-shared-content *) {
+  color: var(--neoverse-color-text-primary);
+  font-weight: var(--neoverse-font-weight-semibold);
+}
+
+.slidev-layout :not(pre) > code:not(.neoverse-shared-content *) {
+  border: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-subtle);
+  border-radius: var(--neoverse-radius-xs);
+  background: var(--neoverse-color-surface-raised);
+  color: var(--neoverse-slide-accent);
+  font-family: var(--neoverse-font-family-code);
+  font-size: 0.88em;
+  padding: 0.12em 0.38em;
+}
+
+.slidev-layout a:not(.neoverse-shared-content *) {
+  color: var(--neoverse-slide-accent);
+  text-decoration: none;
+}
+
+.slidev-layout a:hover:not(.neoverse-shared-content *) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.slidev-layout kbd:not(.neoverse-shared-content *) {
+  border: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-default);
+  border-radius: var(--neoverse-radius-xs);
+  background: var(--neoverse-color-surface-raised);
+  box-shadow: var(--neoverse-shadow-xs);
+  color: var(--neoverse-color-text-primary);
+  font-family: var(--neoverse-font-family-code);
+  font-size: 0.78em;
+  padding: 0.14em 0.42em;
+}
+
+/* Lists ------------------------------------------------------------------ */
+
+.slidev-layout :is(ul, ol):not(.neoverse-shared-content *) {
+  margin: 0.5em 0;
+  padding-left: 1.35em;
+}
+
+/* Preflight resets list-style; restore markers for plain content lists.
+   Component layouts (cards/steps/timeline/toc) opt out with `list-style: none`. */
+.slidev-layout ul:not(.neoverse-shared-content *) {
+  list-style: disc;
+}
+
+.slidev-layout ol:not(.neoverse-shared-content *) {
+  list-style: decimal;
+}
+
+.slidev-layout li:not(.neoverse-shared-content *) {
+  margin: 0.65em 0;
+  padding-left: 0.22em;
+}
+
+.slidev-layout li:not(.neoverse-shared-content *)::marker {
+  color: var(--neoverse-color-accent-primary);
+  font-weight: var(--neoverse-font-weight-bold);
+}
+
+.slidev-layout li :is(ul, ol):not(.neoverse-shared-content *) {
+  margin: 0.25em 0;
+}
+
+/* Quotes, rules, tables -------------------------------------------------- */
+
+.slidev-layout blockquote:not(.neoverse-shared-content *) {
+  border-left: var(--neoverse-border-width-strong) solid var(--neoverse-color-accent-secondary);
+  color: var(--neoverse-color-text-secondary);
+  margin: 0;
+  padding-left: var(--neoverse-space-6);
+}
+
+.slidev-layout hr:not(.neoverse-shared-content *) {
+  border: none;
+  background: var(--neoverse-slide-accent-bar);
+  border-radius: var(--neoverse-radius-pill);
+  height: 2px;
+  margin: var(--neoverse-space-6) 0;
+  opacity: 0.55;
+}
+
+.slidev-layout table:not(.neoverse-shared-content *) {
+  border-collapse: collapse;
+  font-size: 0.94em;
+  width: 100%;
+}
+
+.slidev-layout th:not(.neoverse-shared-content *) {
+  border-bottom: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-default);
+  color: var(--neoverse-color-text-primary);
+  font-weight: var(--neoverse-font-weight-semibold);
+  padding: 0.55em 0.8em;
+  text-align: left;
+}
+
+.slidev-layout td:not(.neoverse-shared-content *) {
+  border-bottom: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-subtle);
+  color: var(--neoverse-color-text-secondary);
+  padding: 0.55em 0.8em;
+}
+
+/* Code ------------------------------------------------------------------- */
+
+.slidev-layout code:not(.neoverse-shared-content *) {
+  font-family: var(--neoverse-font-family-code);
+}
+
+.slidev-layout .slidev-code {
+  border: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-subtle);
+  border-radius: var(--neoverse-radius-card);
+  box-shadow: none;
+  font-family: var(--neoverse-font-family-code);
+}
+
+.slidev-layout .slidev-code {
+  font-size: 15px !important;
+  line-height: 1.75;
+}
+
+/* Selection --------------------------------------------------------------- */
+
+.slidev-layout ::selection {
+  background: var(--neoverse-color-accent-soft);
+}
+
+/* Page transitions --------------------------------------------------------- */
+
+/* Native Slidev push transitions keep both opaque pages moving together. */
+.slide-left-enter-active,
+.slide-left-leave-active,
+.slide-right-enter-active,
+.slide-right-leave-active {
+  transition: translate var(--neoverse-slide-move-duration) var(--neoverse-slide-move-ease);
+  will-change: translate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-left-enter-active,
+  .slide-left-leave-active,
+  .slide-right-enter-active,
+  .slide-right-leave-active {
+    transition: none;
+    will-change: auto;
+  }
+
+  .slide-left-enter-from,
+  .slide-left-leave-to,
+  .slide-right-enter-from,
+  .slide-right-leave-to {
+    translate: none;
+  }
+}

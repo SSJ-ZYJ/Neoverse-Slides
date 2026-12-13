@@ -1,0 +1,287 @@
+/* Shared chrome: quiet labels and a stable page baseline. */
+.neoverse-shared-content {
+  min-width: 0;
+  margin-top: var(--neoverse-space-4);
+}
+
+.slidev-layout .neoverse-eyebrow {
+  color: var(--neoverse-slide-accent);
+  font-family: var(--neoverse-font-family-code);
+  font-size: var(--neoverse-slide-eyebrow-size);
+  font-weight: var(--neoverse-font-weight-medium);
+  letter-spacing: var(--neoverse-slide-eyebrow-tracking);
+  line-height: 1.5;
+  margin: 0 0 var(--neoverse-space-3);
+  text-transform: uppercase;
+}
+.neoverse-chrome,
+.neoverse-folio-only {
+  align-items: center;
+  bottom: 25px;
+  color: var(--neoverse-color-text-muted);
+  display: flex;
+  font-size: var(--neoverse-slide-caption-size);
+  gap: var(--neoverse-space-5);
+  left: var(--neoverse-slide-padding-x);
+  position: absolute;
+  right: var(--neoverse-slide-padding-x);
+}
+.neoverse-chrome-title {
+  max-width: 65%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.neoverse-chrome-rule {
+  flex: 1;
+}
+.neoverse-chrome-folio {
+  display: flex;
+  font-family: var(--neoverse-font-family-code);
+  font-variant-numeric: tabular-nums;
+  gap: var(--neoverse-space-2);
+}
+.neoverse-chrome-folio b {
+  color: var(--neoverse-color-text-primary);
+  font-weight: var(--neoverse-font-weight-medium);
+}
+.neoverse-folio-only {
+  justify-content: flex-end;
+}
+.neoverse-progress {
+  bottom: 0;
+  height: 2px;
+  left: 0;
+  overflow: hidden;
+  position: absolute;
+  right: 0;
+}
+.neoverse-progress > i {
+  background: var(--neoverse-slide-accent);
+  display: block;
+  height: 100%;
+}
+
+/* Cover: large type balanced by an editable typographic specimen. */
+.slidev-layout.neoverse-cover {
+  display: flex;
+  align-items: center;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+}
+.neoverse-cover-body {
+  max-width: 64%;
+  position: relative;
+  z-index: 1;
+}
+.slidev-layout.neoverse-cover h1 {
+  font-size: var(--neoverse-slide-display-size);
+  letter-spacing: -0.045em;
+  line-height: var(--neoverse-slide-display-leading);
+  margin: 22px 0 26px;
+}
+.neoverse-cover-body > p:not(.neoverse-eyebrow) {
+  font-size: var(--neoverse-slide-lead-size);
+  max-width: 24em;
+}
+.neoverse-cover-footer {
+  align-items: center;
+  border-top: 1px solid var(--neoverse-slide-hairline);
+  bottom: 30px;
+  display: flex;
+  gap: var(--neoverse-space-3);
+  left: var(--neoverse-slide-padding-x);
+  padding-top: 18px;
+  position: absolute;
+  right: var(--neoverse-slide-padding-x);
+}
+.neoverse-cover-brand {
+  color: var(--neoverse-color-text-primary);
+  font-size: 13px;
+  font-weight: var(--neoverse-font-weight-semibold);
+  letter-spacing: 0.02em;
+}
+.slidev-layout .neoverse-cover-meta {
+  color: var(--neoverse-color-text-muted);
+  font-size: var(--neoverse-slide-caption-size);
+  margin: 0 0 0 auto;
+}
+.neoverse-cover-visual {
+  position: absolute;
+  right: var(--neoverse-slide-padding-x);
+  top: 86px;
+  width: 276px;
+}
+
+/* Chapter pages keep the numeral clear of the title. */
+.slidev-layout.neoverse-section {
+  align-items: center;
+  display: flex;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+}
+.neoverse-section-body {
+  max-width: 70%;
+  position: relative;
+}
+.slidev-layout.neoverse-section h1 {
+  font-size: var(--neoverse-slide-section-size);
+  line-height: var(--neoverse-slide-section-leading);
+  margin: 22px 0;
+}
+.neoverse-section-body > p:not(.neoverse-eyebrow) {
+  font-size: var(--neoverse-slide-lead-size);
+  max-width: 28em;
+}
+.neoverse-section-ghost {
+  color: var(--neoverse-color-text-primary);
+  font-family: var(--neoverse-font-family-sans);
+  font-size: 10rem;
+  font-weight: var(--neoverse-font-weight-medium);
+  letter-spacing: -0.07em;
+  line-height: 1.15;
+  opacity: 0.09;
+  position: absolute;
+  right: var(--neoverse-slide-padding-x);
+  top: 152px;
+  user-select: none;
+}
+.neoverse-section-bar {
+  background: var(--neoverse-slide-accent);
+  height: 3px;
+  margin-top: 34px;
+  width: 36px;
+}
+
+/* Content pages share one title baseline. Pause pages are centered. */
+.slidev-layout:is(
+  .neoverse-default,
+  .neoverse-two-cols,
+  .neoverse-cards,
+  .neoverse-steps,
+  .neoverse-comparison
+) {
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+}
+.neoverse-default > h1,
+.neoverse-cards > h1,
+.neoverse-steps > h1,
+.neoverse-two-cols > header,
+.neoverse-comparison > header {
+  margin: 0 0 var(--neoverse-space-8);
+}
+.neoverse-two-cols > header:empty,
+.neoverse-comparison > header:empty {
+  display: none;
+}
+.neoverse-columns,
+.neoverse-comparison-grid {
+  display: grid;
+  gap: var(--neoverse-space-8);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  min-height: 0;
+}
+.neoverse-col,
+.neoverse-comparison-grid > section {
+  min-width: 0;
+}
+.neoverse-col + .neoverse-col {
+  border-left: 1px solid var(--neoverse-slide-hairline);
+  padding-left: var(--neoverse-space-8);
+}
+.neoverse-comparison-grid > section {
+  border-top: 2px solid var(--neoverse-slide-hairline);
+  padding: 22px 0 0;
+}
+.neoverse-comparison-grid > section:last-child {
+  border-color: var(--neoverse-slide-accent);
+}
+.neoverse-comparison-grid > section h3 {
+  margin-bottom: var(--neoverse-space-5);
+}
+
+/* Structured UI belongs to the public adapters, not Markdown lookalikes. */
+.neoverse-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--neoverse-space-6);
+}
+
+.neoverse-card-title {
+  margin: 0 0 var(--neoverse-space-3);
+  color: var(--neoverse-color-text-primary);
+  font-size: var(--neoverse-font-size-xl);
+  line-height: var(--neoverse-line-height-relaxed);
+}
+
+.neoverse-card-description {
+  margin: 0;
+  color: var(--neoverse-color-text-secondary);
+  font-size: var(--neoverse-font-size-md);
+  line-height: var(--neoverse-line-height-relaxed);
+}
+
+/* Pause pages give one idea the whole canvas. */
+.neoverse-statement {
+  align-items: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+  text-align: center;
+}
+.neoverse-statement > h1 {
+  font-size: 3.15rem;
+  line-height: 1.35;
+  max-width: 90%;
+}
+.slidev-layout.neoverse-quote {
+  align-items: center;
+  display: flex;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+}
+.neoverse-quote-surface {
+  padding: 0 0 0 var(--neoverse-space-10);
+  position: relative;
+  width: 90%;
+}
+.neoverse-quote-surface::before {
+  color: var(--neoverse-slide-accent);
+  content: '\201C';
+  font-family: Georgia, serif;
+  font-size: 6rem;
+  left: 0;
+  line-height: 1;
+  position: absolute;
+  top: -54px;
+}
+.neoverse-quote-surface :is(p, blockquote) {
+  border: 0;
+  color: var(--neoverse-color-text-primary);
+  font-size: 2.45rem;
+  font-weight: var(--neoverse-font-weight-medium);
+  letter-spacing: -0.025em;
+  line-height: 1.55;
+  margin: 0;
+  padding: 0;
+}
+.neoverse-quote-surface footer {
+  color: var(--neoverse-color-text-muted);
+  font-size: 1rem;
+  margin-top: var(--neoverse-space-8);
+}
+
+.slidev-layout.neoverse-end {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-bottom: var(--neoverse-slide-content-bottom);
+}
+.slidev-layout.neoverse-end h1 {
+  font-size: 5rem;
+  line-height: 1.2;
+  margin: 0 0 var(--neoverse-space-7);
+}
+.slidev-layout.neoverse-end p {
+  font-size: var(--neoverse-slide-lead-size);
+}

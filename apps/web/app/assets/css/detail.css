@@ -1,0 +1,141 @@
+.detail {
+  padding-block-end: var(--neoverse-space-10);
+}
+
+.detail-heading {
+  max-width: var(--neoverse-layout-reading-wide-width);
+}
+
+.detail-back {
+  justify-self: start;
+}
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(13rem, 1fr);
+  align-items: start;
+  gap: var(--neoverse-space-4);
+}
+
+.slide-preview {
+  display: grid;
+  gap: var(--neoverse-space-3);
+  min-width: 0;
+  padding: var(--neoverse-space-3);
+}
+
+.detail-actions {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: var(--neoverse-space-2);
+}
+
+.detail-actions > * {
+  justify-content: center;
+}
+
+.slide-preview-stage {
+  width: 100%;
+}
+
+.slide-preview-frame,
+.slide-preview-state {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.slide-preview-frame {
+  border: 0;
+  /* Same-origin iframes inherit the embedder's used color-scheme, which would
+     otherwise make an `auto` deck follow the portal theme. */
+  color-scheme: light dark;
+}
+
+.slide-preview-state {
+  display: grid;
+  place-items: center;
+  background: var(--neoverse-color-surface-subtle);
+  pointer-events: none;
+}
+
+.slide-preview-frame:fullscreen {
+  width: 100%;
+  height: 100%;
+}
+
+.detail-sidebar {
+  display: grid;
+  gap: var(--neoverse-space-4);
+  min-width: 0;
+  padding: var(--neoverse-space-4);
+  border: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-subtle);
+  overflow-wrap: anywhere;
+}
+
+.detail-sidebar h2 {
+  font-size: var(--neoverse-font-size-md);
+  font-weight: var(--neoverse-font-weight-semibold);
+}
+
+.detail-facts {
+  display: grid;
+  gap: var(--neoverse-space-2);
+  margin: 0;
+  font-size: var(--neoverse-font-size-sm);
+}
+
+.detail-facts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--neoverse-space-3);
+}
+
+.detail-facts dt {
+  flex-shrink: 0;
+  color: var(--neoverse-color-text-secondary);
+}
+
+.detail-facts dd {
+  min-width: 0;
+  margin: 0;
+  text-align: end;
+}
+
+.detail-resources {
+  display: grid;
+  gap: var(--neoverse-space-2);
+  padding-block-start: var(--neoverse-space-3);
+  border-block-start: var(--neoverse-border-width-thin) solid var(--neoverse-color-border-subtle);
+}
+
+.detail-resources h3 {
+  margin: 0;
+  font-size: var(--neoverse-font-size-sm);
+  font-weight: var(--neoverse-font-weight-semibold);
+}
+
+.detail-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--neoverse-space-2);
+}
+
+@media (max-width: 48rem) {
+  .detail-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 32rem) {
+  .detail-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .detail-present {
+    grid-column: 1 / -1;
+  }
+}

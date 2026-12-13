@@ -1,0 +1,110 @@
+.page-stage {
+  display: grid;
+  align-items: start;
+  overflow-x: clip;
+}
+
+.page-stage > main {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root {
+    view-transition-name: none;
+  }
+
+  /* Capture the header only while routing, so the live Glass can sample the page. */
+  :root:active-view-transition .site-header {
+    view-transition-name: portal-header;
+  }
+
+  .page-stage {
+    view-transition-name: portal-page;
+    animation: portal-arrive var(--neoverse-motion-page-duration)
+      var(--neoverse-motion-easing-standard) backwards;
+  }
+
+  [data-cover-active] {
+    view-transition-name: portal-cover;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: var(--neoverse-motion-page-duration);
+    animation-timing-function: var(--neoverse-motion-easing-standard);
+  }
+
+  ::view-transition-group(portal-page),
+  ::view-transition-group(portal-header) {
+    animation-name: none;
+  }
+
+  ::view-transition-group(portal-cover) {
+    z-index: 1;
+  }
+
+  /* Both snapshots show the same cover. Move just the destination texture. */
+  ::view-transition-old(portal-cover) {
+    display: none;
+  }
+
+  ::view-transition-new(portal-cover) {
+    animation: none;
+    mix-blend-mode: normal;
+  }
+
+  ::view-transition-group(portal-header) {
+    z-index: 2;
+  }
+
+  ::view-transition-old(portal-header) {
+    display: none;
+  }
+
+  ::view-transition-new(portal-header) {
+    animation: none;
+  }
+
+  ::view-transition-old(portal-page) {
+    animation: portal-depart var(--neoverse-motion-page-duration)
+      var(--neoverse-motion-easing-standard) both;
+  }
+
+  ::view-transition-new(portal-page) {
+    animation: portal-arrive var(--neoverse-motion-page-duration)
+      var(--neoverse-motion-easing-standard) both;
+  }
+
+  .page-enter-active,
+  .page-leave-active {
+    transition: opacity var(--neoverse-motion-page-duration) var(--neoverse-motion-easing-standard);
+  }
+
+  .page-enter-from,
+  .page-leave-to {
+    opacity: 0;
+  }
+
+  .page-leave-to {
+    pointer-events: none;
+  }
+}
+
+@keyframes portal-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(var(--neoverse-motion-distance-near));
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes portal-depart {
+  to {
+    opacity: 0;
+    transform: translateY(calc(-1 * var(--neoverse-motion-distance-near)));
+  }
+}

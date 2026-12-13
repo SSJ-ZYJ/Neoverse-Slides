@@ -1,0 +1,57 @@
+{
+  "name": "neoverse-slides",
+  "private": true,
+  "packageManager": "bun@1.4.5",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "ui:sync": "bun --filter @neoverse/slides-web sync:ui-styles",
+    "format": "biome check --write --linter-enabled=false . && prettier . --write",
+    "format:check": "biome check --linter-enabled=false . && prettier . --check",
+    "lint:biome": "biome lint .",
+    "dev": "bun run ui:sync && bun run generate:manifest && bun scripts/dev.ts",
+    "dev:slide": "bun scripts/dev-slide.ts",
+    "new:slide": "bun scripts/new-slide.ts",
+    "check:slide": "bun scripts/check-slide.ts",
+    "check:notes": "bun scripts/check-slide-notes.ts",
+    "check:docs": "bun scripts/check-docs.ts",
+    "export:slide": "bun scripts/export-slides.ts",
+    "generate:manifest": "bun scripts/generate-manifest.ts",
+    "build:portal": "bun run generate:manifest && bun --filter @neoverse/slides-web generate",
+    "build:slides": "bun run check:notes && bun scripts/build-slides.ts",
+    "build:slides:dev": "bun scripts/build-slides.ts --dev-public",
+    "export:slides": "bun scripts/export-slides.ts",
+    "verify:output": "bun scripts/verify-output.ts",
+    "build": "bun run build:portal && bun run build:slides && bun run verify:output",
+    "build:release": "bun run check:notes && bun run export:slides && bun run build",
+    "check": "bun run generate:manifest && bun --filter @neoverse/slides-web typecheck",
+    "verify": "bun run format:check && bun run lint:biome && bun run check:docs && bun run check && bun run build"
+  },
+  "overrides": {
+    "@neoverse-ui/glass-runtime": "0.3.1",
+    "@neoverse-ui/motion": "0.4.0",
+    "@neoverse-ui/overlay-runtime": "0.5.0",
+    "@neoverse-ui/tailwind": "0.5.0",
+    "@neoverse-ui/tokens": "0.5.0",
+    "@neoverse-ui/vue": "0.6.0",
+    "floating-vue": "5.4.0"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.11",
+    "@neoverse-ui/motion": "0.4.0",
+    "@neoverse-ui/overlay-runtime": "0.5.0",
+    "@neoverse-ui/tokens": "0.5.0",
+    "@neoverse-ui/vue": "0.6.0",
+    "@slidev/cli": "53.2.1",
+    "@slidev/parser": "53.2.1",
+    "gray-matter": "4.0.3",
+    "get-port-please": "3.2.0",
+    "pele": "1.13.0",
+    "playwright-chromium": "1.66.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-slidev": "1.0.5",
+    "slidev-theme-neoverse": "workspace:*"
+  }
+}

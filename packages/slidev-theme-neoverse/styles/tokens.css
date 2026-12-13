@@ -1,0 +1,41 @@
+/* Presentation geometry is local; colors and fonts come from Neoverse UI. */
+:root {
+  --neoverse-slide-canvas: var(--neoverse-color-surface-canvas);
+  --slidev-slide-container-background: var(--neoverse-slide-canvas);
+  --slidev-controls-foreground: var(--neoverse-color-text-primary);
+  --neoverse-slide-accent: color-mix(
+    in srgb,
+    var(--neoverse-color-accent-secondary) 72%,
+    var(--neoverse-color-text-primary)
+  );
+  --neoverse-slide-accent-bar: var(--neoverse-slide-accent);
+  --neoverse-slide-accent-text: linear-gradient(
+    var(--neoverse-slide-accent),
+    var(--neoverse-slide-accent)
+  );
+  --neoverse-slide-hairline: var(--neoverse-color-border-subtle);
+  --neoverse-slide-panel: var(--neoverse-color-surface-raised);
+  --neoverse-slide-radius: 10px;
+  /* Measured on Slidev's 980 x 551.25 canvas. */
+  --neoverse-slide-display-size: 4rem;
+  --neoverse-slide-display-leading: 1.18;
+  --neoverse-slide-section-size: 3.25rem;
+  --neoverse-slide-section-leading: 1.22;
+  --neoverse-slide-title-size: 2.35rem;
+  --neoverse-slide-title-leading: 1.26;
+  --neoverse-slide-subtitle-size: 1.55rem;
+  --neoverse-slide-subtitle-leading: 1.35;
+  --neoverse-slide-lead-size: 1.25rem;
+  --neoverse-slide-lead-leading: 1.65;
+  --neoverse-slide-body-size: 1.15rem;
+  --neoverse-slide-body-leading: 1.7;
+  --neoverse-slide-caption-size: 0.75rem;
+  --neoverse-slide-caption-leading: 1.5;
+  --neoverse-slide-eyebrow-size: 0.7rem;
+  --neoverse-slide-eyebrow-tracking: 0.14em;
+  --neoverse-slide-padding-x: 56px;
+  --neoverse-slide-padding-y: 48px;
+  --neoverse-slide-content-bottom: 80px;
+  --neoverse-slide-move-duration: 0.55s;
+  --neoverse-slide-move-ease: cubic-bezier(0.32, 0.72, 0.24, 1);
+}

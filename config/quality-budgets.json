@@ -1,0 +1,9 @@
+{
+  "docs": {
+    "readme": 120,
+    "agentsRoot": 140,
+    "agentsDir": 90,
+    "doc": 320
+  },
+  "exceptions": []
+}

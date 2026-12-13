@@ -1,0 +1,340 @@
+@import '@neoverse-ui/motion/css';
+
+.field-projection-footer {
+  position: absolute;
+  z-index: 5;
+  inset-inline: 50px;
+  inset-block-end: 22px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-rows: auto 18px;
+  align-items: end;
+  row-gap: 5px;
+  color: var(--neoverse-color-text-secondary);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* The stamp covers the whole projection, including the live footer. */
+.field-stamp {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  background: rgb(3 8 17 / 82%);
+  pointer-events: none;
+}
+
+.field-stamp > span {
+  padding-inline: 1.8em;
+  background: url('./assets/feedback-stamp.svg') center / 100% 100% no-repeat;
+  color: #fff1db;
+  font:
+    400 68px / 2.35 'Agentic WenKai',
+    serif;
+  -webkit-text-stroke: 0.025em;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  rotate: -7deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field-stamp-enter-active {
+    animation: field-dim 680ms ease-out both;
+  }
+
+  .field-stamp-enter-active > span {
+    animation: field-imprint 680ms ease-out both;
+  }
+
+  .field-stamp-leave-active {
+    transition: opacity var(--neoverse-motion-state-duration) ease-out;
+  }
+
+  .field-stamp-leave-to {
+    opacity: 0;
+  }
+}
+
+@keyframes field-dim {
+  from {
+    opacity: 0;
+  }
+  45%,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes field-imprint {
+  0%,
+  45% {
+    opacity: 0;
+    scale: 1.18;
+  }
+  72% {
+    opacity: 1;
+    scale: 0.965;
+  }
+  86% {
+    scale: 1.015;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+:root[data-neoverse-page-transition='morph'] .field-stamp {
+  view-transition-name: field-stamp;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-group(field-stamp) {
+  z-index: 5;
+}
+
+.field-ca-mark {
+  grid-area: 2 / 1;
+  display: block;
+  width: 33px;
+  height: 18px;
+  background-color: currentColor;
+  mask: url('./assets/ca-mark.svg') center / contain no-repeat;
+  print-color-adjust: exact;
+}
+
+.field-footnote {
+  pointer-events: auto;
+  user-select: text;
+  grid-area: 1 / 1 / 2 / -1;
+  justify-self: end;
+  max-width: 72%;
+  text-align: end;
+  font:
+    400 12px / 1.4 'Agentic Noto Serif',
+    'Agentic Noto Serif SC',
+    serif;
+  text-wrap: pretty;
+  color: var(--neoverse-color-text-muted);
+}
+.field-footnote a {
+  color: var(--neoverse-color-text-secondary);
+  text-decoration: none;
+}
+.field-footnote a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+.field-footnote a:hover,
+.field-footnote a:focus-visible {
+  color: var(--neoverse-color-text-primary);
+}
+.field-folio-total {
+  opacity: 0.78;
+}
+.field-folio-window {
+  grid-area: 2 / 2;
+  display: inline-flex;
+  align-items: center;
+  overflow: clip;
+  height: 18px;
+  font:
+    500 13px / 18px 'Agentic Noto Sans',
+    'Noto Sans',
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+
+.field-folio-wheel {
+  display: inline-grid;
+  width: 1ch;
+  height: 100%;
+  --field-roll: 90%;
+}
+
+.field-folio-reverse .field-folio-wheel {
+  --field-roll: -90%;
+}
+
+.field-folio-digit {
+  grid-area: 1 / 1;
+}
+
+.field-digit-enter-active,
+.field-digit-leave-active {
+  transition: transform var(--neoverse-motion-state-duration) var(--neoverse-motion-state-easing);
+}
+
+.field-digit-enter-from {
+  transform: translateY(var(--field-roll));
+}
+
+.field-digit-leave-to {
+  transform: translateY(calc(-1 * var(--field-roll)));
+}
+
+/* Match each phrase as the title rises and straightens. */
+[data-neoverse-page-morph='field-opening'] > :is(strong, em) {
+  view-transition-class: field-phrase;
+}
+
+:root[data-neoverse-page-transition='morph']
+  [data-neoverse-page-target]
+  .slidev-page-active
+  :is([data-plate='opening'], [data-plate='title'])
+  h1 {
+  strong:first-child {
+    view-transition-name: field-welcome;
+  }
+  em {
+    view-transition-name: field-agentic;
+  }
+  strong:last-child {
+    view-transition-name: field-era;
+  }
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-group(.field-phrase) {
+  animation-timing-function: var(--neoverse-motion-easing-symmetric);
+}
+
+/* Both pages use the same glyphs. Move one layer per phrase without crossfading. */
+:root[data-neoverse-page-transition='morph']::view-transition-old(.field-phrase) {
+  animation: none;
+  opacity: 0;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-new(.field-phrase) {
+  animation: none;
+}
+
+/* The title passes through the byline's baseline in both directions. */
+:root[data-neoverse-page-transition='morph']::view-transition-new(nv-morph-field-credit) {
+  animation: field-credit var(--neoverse-motion-page-expressive-duration) ease-in-out both;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-old(nv-morph-field-credit) {
+  animation: field-credit var(--neoverse-motion-page-expressive-duration) ease-in-out reverse both;
+}
+
+@keyframes field-credit {
+  0%,
+  60% {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Let the chapter artwork recede into light without carrying an image onto the text slide. */
+:root[data-neoverse-page-transition='morph']
+  #slideshow[data-neoverse-page-target]
+  .slidev-page-active
+  .chapter-art
+  img {
+  view-transition-name: var(--chapter-art-name);
+  view-transition-class: chapter-art;
+  view-transition-group: nearest;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-group(.chapter-art) {
+  z-index: 1;
+  animation-timing-function: var(--neoverse-motion-easing-symmetric);
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-old(.chapter-art),
+:root[data-neoverse-page-transition='morph']::view-transition-new(.chapter-art) {
+  animation: field-art-fade var(--neoverse-motion-page-expressive-duration)
+    var(--neoverse-motion-easing-symmetric) both;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-new(.chapter-art) {
+  animation-direction: reverse;
+}
+
+@keyframes field-art-fade {
+  to {
+    scale: 1.2;
+    opacity: 0;
+  }
+}
+
+[data-neoverse-page-morph^='field-block-'] {
+  view-transition-class: field-block;
+}
+
+/* Matching blocks follow the native geometry tween. Unmatched blocks still
+   travel in the navigation direction instead of appearing in one frame. */
+:root[data-neoverse-page-transition='morph']::view-transition-old(.field-block),
+:root[data-neoverse-page-transition='morph']::view-transition-new(.field-block) {
+  object-fit: contain;
+  object-position: left center;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-old(.field-block) {
+  animation: field-block-out var(--neoverse-motion-page-exit-duration) ease both;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-new(.field-block) {
+  animation: field-block-in var(--neoverse-motion-page-expressive-duration)
+    var(--neoverse-motion-easing-emphasized) both;
+}
+
+@keyframes field-block-out {
+  to {
+    opacity: 0;
+    translate: calc(-1.2vw * var(--neoverse-page-dir-x)) 0;
+  }
+}
+
+@keyframes field-block-in {
+  /* Give the outgoing content a head start so adjacent tables stay legible. */
+  0%,
+  12% {
+    opacity: 0;
+    translate: calc(2.2vw * var(--neoverse-page-dir-x)) 0;
+  }
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-new(nv-morph-field-equation) {
+  animation: nv-page-fade-in var(--neoverse-motion-page-expressive-duration)
+    var(--neoverse-motion-easing-standard) both;
+}
+
+/* A live snapshot keeps the rolling digits above the scoped page snapshots.
+   The old footer must not be crossfaded over its identical incoming baseline. */
+:root[data-neoverse-page-transition='morph'] .field-projection-live {
+  view-transition-name: field-projection-footer;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-group(field-projection-footer) {
+  z-index: 4;
+  /* Interpolating the footer height when a footnote changes stretches the CA mark. */
+  animation: none;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-old(field-projection-footer) {
+  display: none;
+}
+
+:root[data-neoverse-page-transition='morph']::view-transition-new(field-projection-footer) {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .field-digit-enter-active,
+  .field-digit-leave-active {
+    transition: none;
+  }
+
+  .field-digit-enter-from,
+  .field-digit-leave-to {
+    transform: none;
+  }
+
+  .field-digit-leave-active {
+    visibility: hidden;
+  }
+}

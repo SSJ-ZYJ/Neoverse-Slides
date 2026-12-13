@@ -1,0 +1,47 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2.2.0
+        with:
+          bun-version: 1.4.5
+
+      - name: Install dependencies
+        run: bun install --frozen-lockfile
+
+      - name: Check formatting
+        run: bun run format:check
+
+      - name: Lint sources
+        run: bun run lint:biome
+
+      - name: Check documentation
+        run: bun run check:docs
+
+      - name: Typecheck and metadata validation
+        run: bun run check
+
+      - name: Build static site
+        run: bun run build
+
+      - name: Upload static artifact
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: neoverse-slides-static
+          path: apps/web/.output/public
+          if-no-files-found: error

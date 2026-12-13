@@ -1,0 +1,31 @@
+{
+  "name": "slidev-theme-neoverse",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Neoverse presentation theme for Slidev.",
+  "keywords": [
+    "slidev",
+    "slidev-theme"
+  ],
+  "engines": {
+    "slidev": ">=53.0.0"
+  },
+  "dependencies": {
+    "@neoverse-ui/overlay-runtime": "0.5.0",
+    "@neoverse-ui/tailwind": "0.5.0",
+    "@neoverse-ui/vue": "0.6.0"
+  },
+  "slidev": {
+    "colorSchema": "auto",
+    "defaults": {
+      "titleTemplate": "%s · Neoverse Slides",
+      "favicon": "/favicon.svg",
+      "browserExporter": true,
+      "transition": "slide-left | slide-right",
+      "aspectRatio": "16/9",
+      "canvasWidth": 980
+    }
+  }
+}

@@ -1,0 +1,93 @@
+/*
+ * Local fonts and their original OFL licenses live in public/fonts/.
+ * No CDN or system-installed font is required.
+ *
+ * Maple Mono NF CN Regular 7.900, full font compressed to WOFF2.
+ * https://github.com/subframe7536/maple-font
+ * License: public/fonts/OFL-Maple-Mono.txt
+ *
+ * LXGW WenKai Regular 1.530, weight 400, upright:
+ * https://github.com/lxgw/LxgwWenKai/blob/4becfb4d5cf0c92cfdb60a6e9b504bda43315325/fonts/TTF/LXGWWenKai-Regular.ttf
+ * License: public/fonts/OFL-LXGW-WenKai.txt
+ *
+ * Noto Serif 2.015, upright variable wght 100–900, wdth 62.5–100:
+ * https://github.com/google/fonts/blob/8b0a1d0f5983c89bc2b93f1b5fb55f9e252744b5/ofl/notoserif/NotoSerif%5Bwdth%2Cwght%5D.ttf
+ * License: public/fonts/OFL-Noto-Serif.txt
+ *
+ * Noto Sans, Latin weight 500: @fontsource/noto-sans 5.3.1.
+ * License: public/fonts/OFL-Noto-Sans.txt
+ *
+ * Footnotes: Noto Serif SC Regular v36, subset to the non-ASCII characters in `footnote`.
+ * https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&text=一上下不业为也事于产仅作例具决分切别力原取可味品响图型境大始实对工张影意执措放文是曲查核格案档梗模比测点环用的研示究等线络网翻能行言识话语调趣较辞逐部阅际风，…
+ * License: public/fonts/OFL-Noto-Serif-SC.txt
+ *
+ * Opening title and credit: Noto Sans SC v41, Medium and SemiBold subsets.
+ * https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600&text=欢迎来到时代Agentic%20AIXCAShenshijun
+ * License: public/fonts/OFL-Noto-Sans-SC.txt
+ */
+
+@font-face {
+  font-family: 'Maple Mono NF CN';
+  src: url('/fonts/maple-mono-nf-cn-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic Noto Serif SC';
+  src: url('/fonts/noto-serif-sc-footnotes-400.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic Title';
+  src: url('/fonts/noto-sans-sc-title-500.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic Title';
+  src: url('/fonts/noto-sans-sc-title-600.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic Noto Sans';
+  src: url('/fonts/noto-sans-latin-500.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic WenKai';
+  src: url('/fonts/lxgw-wenkai-regular.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Agentic Noto Serif';
+  src: url('/fonts/noto-serif-variable.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-stretch: 62.5% 100%;
+  font-display: swap;
+}
+
+/* Match the title's baseline dots without changing any other glyphs. */
+@font-face {
+  font-family: 'Agentic Ellipsis';
+  src: url('/fonts/noto-serif-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2026;
+}

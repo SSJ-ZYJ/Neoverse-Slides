@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Neoverse Slides</title>
+  <style>
+    .slide { fill: #175987; }
+    .stack { stroke: #08796a; }
+    @media (prefers-color-scheme: dark) {
+      .slide { fill: #89cef9; }
+      .stack { stroke: #63d8bd; }
+    }
+  </style>
+  <path class="stack" d="M8 40V16a8 8 0 0 1 8-8h29" fill="none" stroke-width="6" stroke-linecap="round"/>
+  <path class="slide" fill-rule="evenodd" d="M26 18h24a9 9 0 0 1 9 9v19a9 9 0 0 1-9 9H26a9 9 0 0 1-9-9V27a9 9 0 0 1 9-9Zm8.5 9A2.3 2.3 0 0 0 31 29v15a2.3 2.3 0 0 0 3.5 2l13-7.5a2.3 2.3 0 0 0 0-4Z"/>
+</svg>

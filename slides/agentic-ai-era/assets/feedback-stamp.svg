@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 160" preserveAspectRatio="none">
+  <title>Feedback stamp</title>
+  <g stroke="#ed6951" stroke-linecap="round" stroke-linejoin="round">
+    <path fill="#160f14" fill-opacity=".8" stroke-width="6" d="M96 12Q258 10 412 12L723 11Q742 11 742 30L743 128Q743 148 724 148L415 147Q267 149 95 148Q77 148 77 130L78 30Q78 12 96 12Z"/>
+    <path fill="none" stroke-width="1.8" d="M289 21L724 20Q733 20 733 30L734 128Q734 139 723 139L434 138M425 138L96 139Q86 139 86 130L87 30Q87 21 96 21H277"/>
+    <path fill="#ed6951" stroke-width="2" d="M53 57L15 34Q11 30 16 28L54 54ZM46 82L5 84Q1 80 5 78L46 80ZM56 105L23 130Q16 131 19 125L55 103ZM766 55L798 30Q805 29 802 35L767 57ZM774 80L814 77Q819 80 815 83L774 82ZM767 104L804 124Q808 130 802 130L765 106Z"/>
+  </g>
+</svg>

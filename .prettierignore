@@ -1,0 +1,31 @@
+# Dependencies and build output (including future workspace packages).
+**/node_modules/
+**/.bun/
+**/.nuxt/
+**/.output/
+**/dist/
+**/.slidev-build/
+.tmp-export/
+
+# Generated manifests, exports, previews, and vendored styles.
+apps/web/app/generated/
+apps/web/public/data/
+apps/web/public/generated/
+apps/web/public/vendor/
+apps/web/public/slides/
+apps/web/public/sitemap.xml
+apps/web/public/robots.txt
+
+# Code files owned by Biome (see biome.json).
+**/*.ts
+**/*.js
+**/*.mjs
+**/*.cjs
+**/*.json
+**/*.css
+
+# Package-manager output and local environment files.
+bun.lock
+.env
+.env.*
+!.env.example

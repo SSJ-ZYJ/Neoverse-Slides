@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <title>Neoverse Slides</title>
+  <style>
+    .tile { fill: #dceff8; }
+    .stack { stroke: #326d98; }
+    .screen { fill: #f4fbff; stroke: #205475; }
+    .play { fill: #08785f; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #0b1726; }
+      .stack { stroke: #79c6f2; }
+      .screen { fill: #132c41; stroke: #b1dff8; }
+      .play { fill: #65e6ba; }
+    }
+  </style>
+  <rect class="tile" width="64" height="64" rx="16"/>
+  <path class="stack" d="M15 37V20a4 4 0 0 1 4-4h24" fill="none" stroke-linecap="round" stroke-width="4"/>
+  <rect class="screen" x="21" y="23" width="28" height="23" rx="5" stroke-width="3.5"/>
+  <path class="play" d="M33 29.8 41 34.5 33 39.2a1 1 0 0 1-1.5-.9v-7.6a1 1 0 0 1 1.5-.9Z"/>
+</svg>
