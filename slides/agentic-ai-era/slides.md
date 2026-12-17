@@ -25,6 +25,11 @@ fonts:
   provider: none
 comark: true
 twoslash: false
+slidevCheck:
+  # 脚注 12px 中的上标按 0.68em 渲染为约 8.2px，是版面设计的一部分。
+  min-font-size: [warn, { min: 8 }]
+  # 时间线一页承载 7 组模型与 Agent 对照，正文长度按 550 字控制。
+  max-body-characters: [warn, { max: 550 }]
 ---
 
 # <span>XCA 计算机学社</span>社团大会<small>兼 <em>Agentic AI</em> 时代技术分享会</small>

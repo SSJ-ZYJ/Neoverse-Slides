@@ -22,6 +22,7 @@ const selected = ref<number>()
   <div class="neoverse-shared-content field-photos" @click.stop>
     <UiCarousel
       v-if="film"
+      data-slidev-check-ignore
       :items="items"
       aria-label="修 Bug 对话档案"
       previous-label="上一张图"

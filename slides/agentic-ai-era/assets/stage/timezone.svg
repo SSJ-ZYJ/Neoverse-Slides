@@ -1,4 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 620" width="992" height="620">
+  <title>Timezone dial</title>
   <defs>
     <radialGradient id="light">
       <stop stop-color="#8063be" stop-opacity=".56"/>

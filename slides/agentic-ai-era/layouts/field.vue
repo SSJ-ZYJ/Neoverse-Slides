@@ -73,7 +73,7 @@ const chapterNumber = computed(() => String(props.chapter).padStart(2, '0'))
           >
           <span v-if="eyebrow !== section.title">{{ eyebrow }}</span>
         </header>
-        <span class="chapter-track" aria-hidden="true">
+        <span class="chapter-track" aria-hidden="true" data-slidev-check-ignore>
           <i v-for="n in chapters.length" :key="n" :class="{ passed: n <= chapter }" />
         </span>
       </template>
