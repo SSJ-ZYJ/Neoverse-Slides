@@ -2,6 +2,7 @@
 import { useNav } from '@slidev/client'
 import { disableTransition, showOverview } from '@slidev/client/state/storage.ts'
 import { computed, useId } from 'vue'
+import AiReply from './AiReply.vue'
 
 const props = defineProps<{ step: number }>()
 const { isPlaying, isPresenter, isPrintMode } = useNav()
@@ -19,78 +20,84 @@ const prompts = [
 
 <template>
   <div
-    class="pointer-trace"
+    class="pointer-trace neoverse-shared-content"
     :class="{ moving: !snapshot && !disableTransition, linked: stage > 0, written: stage === 2 }"
   >
     <svg
-      viewBox="0 0 420 210"
+      viewBox="0 0 420 224"
       role="img"
       :aria-label="`变量 x 的值是 ${stage === 2 ? 5 : 3}${stage ? '，指针 p 存着 x 的地址' : ''}`"
     >
       <defs>
-        <linearGradient :id="`${id}-face`" x2="0.3" y2="1">
-          <stop stop-color="#31485f" />
-          <stop offset="1" stop-color="#0a192c" />
+        <linearGradient :id="`${id}-face`" x2="0.45" y2="1">
+          <stop stop-color="#fff" stop-opacity=".2" />
+          <stop offset=".55" stop-color="#fff" stop-opacity=".035" />
+          <stop offset="1" stop-color="#fff" stop-opacity=".09" />
         </linearGradient>
         <linearGradient :id="`${id}-wire`" gradientUnits="userSpaceOnUse" x1="154" x2="261">
           <stop stop-color="var(--aqua)" />
           <stop offset="1" stop-color="var(--chapter-tone)" />
         </linearGradient>
-        <g :id="`${id}-cell`" stroke="currentColor" stroke-linejoin="round">
-          <!-- Two rows of contacts and the recessed lower edge of the package. -->
-          <path d="M-43 55h86 M-43 169h86" stroke-width="12" stroke-dasharray="6 10" opacity=".6" />
-          <path d="M-68 79v70l15 15H55l13-13V79Z" fill="#0c182a" stroke-opacity=".55" />
-          <path
-            d="M-68 70l14-14H54l14 14v72l-14 14H-54l-14-14Z"
-            :fill="`url(#${id}-face)`"
-            stroke-width="1.6"
-          />
-          <path
-            d="M-60 73l9-9H51l9 9v66l-9 9H-51l-9-9Z"
+        <g :id="`${id}-cell`" stroke="currentColor">
+          <rect
+            x="-68"
+            y="77"
+            width="136"
+            height="112"
+            rx="21"
             fill="currentColor"
-            fill-opacity=".065"
-            stroke-opacity=".32"
+            fill-opacity=".12"
+            stroke-opacity=".45"
           />
-          <path d="M-68 86V70l14-14h34 M68 126v16l-14 14H25" stroke-width="2.6" />
-          <circle cx="-47" cy="78" r="2.5" fill="currentColor" />
+          <rect x="-68" y="66" width="136" height="112" rx="21" fill="#0b1220" />
+          <rect
+            x="-68"
+            y="66"
+            width="136"
+            height="112"
+            rx="21"
+            fill="currentColor"
+            fill-opacity=".11"
+            stroke-opacity=".5"
+          />
+          <rect x="-68" y="66" width="136" height="112" rx="21" :fill="`url(#${id}-face)`" />
+          <path d="M-68 88q0-22 22-22h92q22 0 22 22" stroke="#fff" stroke-opacity=".55" />
         </g>
       </defs>
 
       <g class="source">
         <g transform="translate(86 0)">
-          <text y="32">
+          <text y="39">
             指针
             <tspan>p</tspan>
           </text>
           <use :href="`#${id}-cell`" />
-          <text y="121" class="value">&amp;x</text>
+          <text y="139" class="value">&amp;x</text>
         </g>
         <g class="connection">
-          <text x="210" y="90">指向</text>
-          <path d="M154 106H261" :stroke="`url(#${id}-wire)`" stroke-width="2.5" />
-          <circle cx="154" cy="106" r="4.5" fill="#0b1a2c" stroke="currentColor" stroke-width="2" />
-          <path d="M251 99l15 7-15 7 3-7Z" fill="var(--chapter-tone)" />
+          <text x="210" y="105">指向</text>
+          <path d="M154 122H261" :stroke="`url(#${id}-wire)`" stroke-width="2.5" />
+          <circle cx="154" cy="122" r="4.5" fill="#0b1220" stroke="currentColor" stroke-width="2" />
+          <path d="M251 115l15 7-15 7 3-7Z" fill="var(--chapter-tone)" />
           <g class="pulse" fill="var(--chapter-tone)">
-            <circle cx="159" cy="106" r="12" opacity=".24" />
-            <circle cx="159" cy="106" r="5" />
+            <circle cx="159" cy="122" r="12" opacity=".24" />
+            <circle cx="159" cy="122" r="5" />
           </g>
         </g>
       </g>
 
       <g class="target">
-        <text y="32">
+        <text y="39">
           变量
           <tspan>x</tspan>
         </text>
         <use :href="`#${id}-cell`" />
-        <text y="121" class="value before">3</text>
-        <text y="121" class="value after">5</text>
+        <text y="139" class="value before">3</text>
+        <text y="139" class="value after">5</text>
       </g>
-      <path d="M18 203H402" stroke="var(--copy)" opacity=".32" />
-      <path d="M18 199v8m384-8v8" stroke="var(--chapter-tone)" />
     </svg>
     <div class="prompt" aria-live="polite">
-      <span :key="stage">{{ prompts[stage] }}</span>
+      <AiReply :key="stage">{{ prompts[stage] }}</AiReply>
     </div>
   </div>
 </template>
@@ -99,9 +106,8 @@ const prompts = [
 .pointer-trace {
   --aqua: #89f0e3;
   width: 100%;
-  aspect-ratio: 420 / 270;
   display: grid;
-  grid-template-rows: 210fr 60fr;
+  justify-items: center;
   color: var(--ink);
   font: 19px/1.4 var(--body);
 }
@@ -125,7 +131,7 @@ tspan,
 }
 
 .value {
-  font-size: 46px;
+  font-size: 50px;
   filter: drop-shadow(0 0 10px color-mix(in srgb, currentColor 36%, transparent));
 }
 
@@ -136,7 +142,7 @@ tspan,
 
 .connection text {
   fill: var(--copy);
-  font-size: 16px;
+  font-size: 18px;
 }
 
 .target {
@@ -160,18 +166,36 @@ tspan,
 }
 
 .prompt {
+  width: 100%;
+}
+
+.prompt .ai-reply {
   display: grid;
-  place-items: center;
+  align-items: center;
+  min-height: 4em;
 }
 
 @media screen and (prefers-reduced-motion: no-preference) {
   .moving .target {
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 400ms var(--settle);
   }
 
-  .moving .source,
+  .moving .source {
+    transition: opacity 220ms ease;
+  }
+
   .moving .value {
-    transition: opacity 150ms ease-out;
+    transition:
+      opacity 180ms ease,
+      translate 300ms var(--settle);
+  }
+
+  .moving:not(.written) .after {
+    translate: 0 10px;
+  }
+
+  .moving.written .before {
+    translate: 0 -10px;
   }
 
   .moving:not(.linked) .target,
@@ -188,7 +212,7 @@ tspan,
   }
 
   .moving .prompt span {
-    animation: pointer-answer 180ms ease-out both;
+    animation: pointer-answer 300ms var(--settle) both;
   }
 
   .moving.written .prompt span {

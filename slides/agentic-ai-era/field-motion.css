@@ -10,7 +10,7 @@
   grid-template-rows: auto 18px;
   align-items: end;
   row-gap: 5px;
-  color: var(--neoverse-color-text-secondary);
+  color: #a3aec6;
   pointer-events: none;
   user-select: none;
 }
@@ -115,10 +115,10 @@
     'Agentic Noto Serif SC',
     serif;
   text-wrap: pretty;
-  color: var(--neoverse-color-text-muted);
+  color: #98a4bc;
 }
 .field-footnote a {
-  color: var(--neoverse-color-text-secondary);
+  color: #bdc9e0;
   text-decoration: none;
 }
 .field-footnote a:hover {
@@ -174,60 +174,6 @@
   transform: translateY(calc(-1 * var(--field-roll)));
 }
 
-/* Match each phrase as the title rises and straightens. */
-[data-neoverse-page-morph='field-opening'] > :is(strong, em) {
-  view-transition-class: field-phrase;
-}
-
-:root[data-neoverse-page-transition='morph']
-  [data-neoverse-page-target]
-  .slidev-page-active
-  :is([data-plate='opening'], [data-plate='title'])
-  h1 {
-  strong:first-child {
-    view-transition-name: field-welcome;
-  }
-  em {
-    view-transition-name: field-agentic;
-  }
-  strong:last-child {
-    view-transition-name: field-era;
-  }
-}
-
-:root[data-neoverse-page-transition='morph']::view-transition-group(.field-phrase) {
-  animation-timing-function: var(--neoverse-motion-easing-symmetric);
-}
-
-/* Both pages use the same glyphs. Move one layer per phrase without crossfading. */
-:root[data-neoverse-page-transition='morph']::view-transition-old(.field-phrase) {
-  animation: none;
-  opacity: 0;
-}
-
-:root[data-neoverse-page-transition='morph']::view-transition-new(.field-phrase) {
-  animation: none;
-}
-
-/* The title passes through the byline's baseline in both directions. */
-:root[data-neoverse-page-transition='morph']::view-transition-new(nv-morph-field-credit) {
-  animation: field-credit var(--neoverse-motion-page-expressive-duration) ease-in-out both;
-}
-
-:root[data-neoverse-page-transition='morph']::view-transition-old(nv-morph-field-credit) {
-  animation: field-credit var(--neoverse-motion-page-expressive-duration) ease-in-out reverse both;
-}
-
-@keyframes field-credit {
-  0%,
-  60% {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* Let the chapter artwork recede into light without carrying an image onto the text slide. */
 :root[data-neoverse-page-transition='morph']
   #slideshow[data-neoverse-page-target]
@@ -256,7 +202,7 @@
 
 @keyframes field-art-fade {
   to {
-    scale: 1.2;
+    scale: 1.065;
     opacity: 0;
   }
 }

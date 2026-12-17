@@ -35,22 +35,33 @@ const failed = ref(false)
   display: grid;
   place-items: center;
   align-content: center;
-  gap: 20px;
+  gap: 14px;
   height: 100%;
+  margin: 0;
+  text-align: center;
   color: var(--ink);
   font: 18px/1.5 var(--mono);
-  background: radial-gradient(ellipse 55% 28% at 50% 105%, #8a452a, transparent);
+  background:
+    radial-gradient(ellipse 35% 1px at 50% 77%, #fff8, transparent),
+    radial-gradient(ellipse 60% 13% at 50% 77%, #ffffff12, transparent),
+    radial-gradient(ellipse 52% 68% at 36% 76%, #1d5d9f51, transparent),
+    radial-gradient(ellipse 46% 53% at 66% 75%, #69459869, transparent), #04060e;
 }
 span {
   color: var(--copy);
   letter-spacing: 0.16em;
 }
 strong {
+  max-width: 92%;
   font: italic 500 68px/1.3 var(--display);
+  text-wrap: balance;
 }
 a {
-  color: var(--chapter-tone);
-  text-decoration: underline;
+  margin-top: 18px;
+  color: var(--accent);
   text-underline-offset: 6px;
+}
+a:is(:hover, :focus-visible) {
+  text-decoration: underline;
 }
 </style>

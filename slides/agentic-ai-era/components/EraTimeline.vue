@@ -98,6 +98,7 @@ function select(step: number) {
         <article
           v-for="(item, i) in items"
           :key="item.year"
+          :class="{ latest: i === Math.round(position) + visible - 1 }"
           :aria-hidden="i < Math.floor(position) || i >= Math.ceil(position) + visible"
         >
           <time
@@ -134,42 +135,42 @@ function select(step: number) {
 <style scoped>
 .era-timeline,
 .era-summary {
-  font: 400 18px/1.55 var(--body);
   color: var(--ink);
+  font: 400 18px / 1.45 var(--body);
 }
 .model {
   color: var(--chapter-tone);
 }
 .agent {
-  color: #a7b7f2;
+  color: #b5c3ff;
 }
 .era-timeline {
+  --rows: 136px 80px 136px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  align-items: center;
+  grid-template: var(--rows) / 36px minmax(0, 1fr) 36px;
+  place-items: center stretch;
 }
 .legend {
-  position: absolute;
-  top: 9px;
-  right: 0;
-  display: flex;
-  gap: 22px;
-  font-size: 16px;
+  display: contents;
 }
-.legend span::before {
-  content: '';
-  display: inline-block;
-  margin-right: 8px;
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: currentColor;
-  vertical-align: 0.13em;
+.legend span {
+  grid-column: 1;
+  writing-mode: vertical-rl;
+  letter-spacing: 0.12em;
+  font: 700 17px / 1.4 var(--display);
+}
+.legend .model,
+.strip .model {
+  grid-row: 1;
+}
+.legend .agent,
+.strip .agent {
+  grid-row: 3;
 }
 .panorama {
-  grid-area: 1 / 1;
+  grid-area: 1 / 2 / -1 / 3;
   overflow: clip;
-  mask-image: linear-gradient(to right, transparent, black 4%, black 96%, transparent);
+  mask-image: linear-gradient(to right, transparent, black 1.5%, black 98.5%, transparent);
   touch-action: none;
   cursor: grab;
 }
@@ -183,34 +184,20 @@ function select(step: number) {
   display: flex;
   transform: translateX(calc(-100% * var(--offset) / var(--visible)));
 }
-@media (prefers-reduced-motion: no-preference) {
-  .glide .strip {
-    transition: transform 560ms var(--neoverse-motion-easing-symmetric);
-  }
-}
 article {
   flex: 0 0 calc(100% / var(--visible));
   min-width: 0;
   display: grid;
-  grid-template-rows: 1fr 82px 1fr;
-  align-items: center;
+  grid-template-rows: var(--rows);
   text-align: center;
 }
 article > div {
-  max-width: 15em;
-  padding: 0 16px;
-  box-sizing: content-box;
-  justify-self: center;
-}
-.strip .model {
-  grid-row: 1;
-}
-.strip .agent {
-  grid-row: 3;
+  padding: 17px 9px 0;
 }
 h3 {
-  margin: 0 0 9px;
-  font: 550 23px/1.35 var(--display);
+  margin: 0 0 8px;
+  font: 550 23px / 1.35 var(--display);
+  letter-spacing: -0.015em;
 }
 p {
   margin: 0;
@@ -224,24 +211,34 @@ p {
   grid-row: 2;
   display: flex;
   align-items: center;
-  gap: 17px;
-  font: 500 32px/1 var(--display);
+  gap: 16px;
+  font: 500 32px / 1 var(--display);
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
 }
 .strip time::before,
 .strip time::after {
   content: '';
   flex: 1;
-  height: 1px;
-  background: color-mix(in srgb, var(--copy) 42%, transparent);
+  height: 2px;
+  background: var(--highlight);
+}
+.latest time {
+  color: var(--chapter-tone);
+  text-shadow: 0 0 32px color-mix(in srgb, currentColor 28%, transparent);
+}
+.latest time::before,
+.latest time::after {
+  background: linear-gradient(to right, var(--highlight), currentColor);
+}
+.latest time::after {
+  transform: scaleX(-1);
 }
 button {
-  grid-area: 1 / 1;
-  z-index: 1;
+  grid-row: 2;
   display: grid;
   place-items: center;
-  width: 32px;
-  height: 44px;
+  height: 48px;
   color: var(--copy);
   cursor: pointer;
 }
@@ -253,32 +250,44 @@ button:focus-visible {
   color: var(--chapter-tone);
 }
 .previous {
-  justify-self: start;
+  grid-column: 1;
   rotate: 180deg;
 }
 .next {
-  justify-self: end;
+  grid-column: 3;
 }
 button svg {
-  width: 23px;
+  width: 26px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.7;
+  stroke-width: 1.8;
   stroke-linejoin: round;
   stroke-linecap: round;
 }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .glide .strip {
+    transition: transform 540ms var(--settle);
+  }
+  .glide time {
+    transition:
+      color 340ms var(--settle),
+      text-shadow 340ms var(--settle);
+  }
+}
 .summary-row {
   display: grid;
-  grid-template-columns: 60px 1fr 1fr;
-  gap: 18px;
+  grid-template-columns: 56px 1fr 1fr;
+  gap: 16px;
   align-items: baseline;
-  padding: 3px 0;
-  font: 400 17px/1.35 var(--body);
+  padding: 1px 0;
+  font: 400 17px / 1.28 var(--body);
 }
 .summary-row + .summary-row {
   border-top: 1px solid var(--rule);
 }
+.summary-row:first-child,
 .summary-row time {
-  font-family: 'Agentic Noto Sans', sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
 }
 </style>

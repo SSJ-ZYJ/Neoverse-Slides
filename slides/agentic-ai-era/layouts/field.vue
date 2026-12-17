@@ -8,6 +8,8 @@ import inspection from '../assets/chapter-inspection.webp'
 import exhibitMap from '../assets/chapter-map.webp'
 import summit from '../assets/chapter-summit.webp'
 import tide from '../assets/chapter-tide.webp'
+import partOne from '../assets/part-one.webp'
+import partTwo from '../assets/part-two.webp'
 
 const { isPlaying, isPresenter, isPrintMode } = useNav()
 const animateSteps = computed(
@@ -19,6 +21,7 @@ const animateSteps = computed(
 )
 const props = defineProps<{
   chapter?: number
+  part?: 1 | 2
   eyebrow?: string
   scene?: string
   plate?: string
@@ -39,7 +42,9 @@ const chapters = [
   },
   { title: '学习与实践', art: summit },
 ]
+const partArt = { 1: partOne, 2: partTwo }
 const section = computed(() => (props.chapter ? chapters[props.chapter - 1] : undefined))
+const dividerArt = computed(() => (props.part ? partArt[props.part] : section.value?.art))
 const chapterNumber = computed(() => String(props.chapter).padStart(2, '0'))
 </script>
 
@@ -49,17 +54,18 @@ const chapterNumber = computed(() => String(props.chapter).padStart(2, '0'))
     :class="{ 'field-steps': animateSteps }"
     :data-scene="scene"
     :data-plate="plate"
+    :data-part="part"
     :data-chapter="chapter"
   >
-    <template v-if="section && scene !== 'movie'">
+    <template v-if="scene !== 'movie'">
       <div
-        v-if="plate === 'chapter'"
+        v-if="plate === 'chapter' && dividerArt"
         class="chapter-art"
-        :style="{ '--chapter-art-name': `field-art-${chapter}` }"
+        :style="{ '--chapter-art-name': part ? 'none' : `field-art-${chapter}` }"
       >
-        <img :src="section.art" :alt="section.alt ?? ''" />
+        <img :src="dividerArt" :alt="part ? `第 ${part} 部分` : (section?.alt ?? '')" />
       </div>
-      <template v-else>
+      <template v-else-if="section">
         <header class="field-mast">
           <strong
             ><span class="mast-ordinal">{{ chapterNumber }}</span
@@ -73,7 +79,7 @@ const chapterNumber = computed(() => String(props.chapter).padStart(2, '0'))
       </template>
     </template>
     <div v-if="plate === 'chapter'" class="chapter-intro">
-      <span class="chapter-number">{{ chapterNumber }}</span>
+      <span v-if="chapter" class="chapter-number">{{ chapterNumber }}</span>
       <slot />
     </div>
     <div v-else class="field-body" :class="{ 'field-split': $slots.aside }">

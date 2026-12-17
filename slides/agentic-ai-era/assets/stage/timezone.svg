@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 620" width="992" height="620">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="#8063be" stop-opacity=".56"/>
+      <stop offset=".56" stop-color="#524173" stop-opacity=".32"/>
+      <stop offset="1" stop-color="#18143b" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="dial" cx="32%" cy="18%" r="90%">
+      <stop stop-color="#2a2a4b"/>
+      <stop offset=".72" stop-color="#11152d"/>
+      <stop offset="1" stop-color="#171831"/>
+    </radialGradient>
+    <linearGradient id="rim" x1=".15" y1="0" x2=".88" y2="1">
+      <stop stop-color="#cfdbff"/>
+      <stop offset=".24" stop-color="#887fb4"/>
+      <stop offset=".53" stop-color="#423b66"/>
+      <stop offset=".82" stop-color="#8d7cbc"/>
+      <stop offset="1" stop-color="#d4c3ff"/>
+    </linearGradient>
+    <linearGradient id="hand" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#a9bafa"/>
+      <stop offset="1" stop-color="#f5f7ff"/>
+    </linearGradient>
+    <g id="quarter" fill="none" stroke-linecap="round">
+      <path d="M0-126V-111" stroke="#ececff" stroke-width="4"/>
+      <path d="M0-126V-115" transform="rotate(30)" stroke="#bbb5e1" stroke-width="3"/>
+      <path d="M0-126V-115" transform="rotate(60)" stroke="#bbb5e1" stroke-width="3"/>
+    </g>
+  </defs>
+  <g transform="translate(755 306)">
+    <circle r="326" fill="url(#light)"/>
+    <circle r="155" fill="#0d1022" stroke="url(#rim)" stroke-width="2"/>
+    <circle r="148" fill="url(#dial)" stroke="#8b86ae" stroke-opacity=".44"/>
+    <circle r="136" fill="none" stroke="#a79ccf" stroke-opacity=".22"/>
+    <circle r="123.5" pathLength="60" fill="none" stroke="#8587a9" stroke-width="5" stroke-dasharray=".105 .895" stroke-dashoffset=".0525"/>
+    <use href="#quarter"/>
+    <use href="#quarter" transform="rotate(90)"/>
+    <use href="#quarter" transform="rotate(180)"/>
+    <use href="#quarter" transform="rotate(270)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M-59-41L0 0" stroke="#bec4ec" stroke-width="10"/>
+      <path d="M0 0L84-61" stroke="url(#hand)" stroke-width="6"/>
+      <path d="M-14-22L60 94" stroke="#c995ff" stroke-width="1.7"/>
+    </g>
+    <circle r="8.5" fill="#191431" stroke="#e3d7ff" stroke-width="3"/>
+    <circle r="3" fill="#ca9efa"/>
+  </g>
+</svg>

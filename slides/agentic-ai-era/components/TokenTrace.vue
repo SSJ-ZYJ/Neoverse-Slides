@@ -103,7 +103,14 @@ const branches = [
       <div class="distribution" aria-label="下一枚 Token 的候选分布（示意）">
         <div class="distribution-header">
           <div class="distribution-group">
-            <code>p(next | context)</code>
+            <math aria-label="给定上下文时下一枚 Token 的条件概率">
+              <mi>p</mi>
+              <mo>(</mo>
+              <mi>next</mi>
+              <mo>∣</mo>
+              <mi>context</mi>
+              <mo>)</mo>
+            </math>
             <span>示意</span>
           </div>
           <div class="distribution-group">
@@ -223,8 +230,9 @@ const branches = [
   gap: 9px;
   white-space: nowrap;
 }
-.distribution-header code {
+.distribution-header math {
   color: var(--ink);
+  font-family: math;
   font-size: 18px;
 }
 .round-index {

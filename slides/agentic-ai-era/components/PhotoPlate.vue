@@ -3,17 +3,17 @@ import { UiCarousel, UiImagePreview } from '@neoverse-ui/vue'
 import { computed, ref } from 'vue'
 
 const props = defineProps<{
-  photos: readonly (readonly [string, string])[]
+  photos: readonly (readonly [file: string, label: string, original?: string])[]
   film?: boolean
   noted?: boolean
+  overview?: string
 }>()
+const mediaSrc = (file: string) => `${import.meta.env.BASE_URL}media/${encodeURIComponent(file)}`
 const items = computed(() =>
-  props.photos.map(([file, label]) => ({
-    id: file,
-    label,
-    alt: label,
-    src: `${import.meta.env.BASE_URL}media/${encodeURIComponent(file)}`,
-  })),
+  props.photos.map(([file, label, original]) => {
+    const src = mediaSrc(file)
+    return { id: file, label, alt: label, src, original: original ? mediaSrc(original) : src }
+  }),
 )
 const selected = ref<number>()
 </script>
@@ -49,11 +49,19 @@ const selected = ref<number>()
         <figcaption>{{ item.label }}<sup v-if="noted" class="field-note-ref">*</sup></figcaption>
       </figure>
     </div>
+    <a
+      v-if="overview"
+      :href="mediaSrc(overview)"
+      class="photo-overview"
+      target="_blank"
+      rel="noopener noreferrer"
+      >查看合图</a
+    >
     <UiImagePreview
       v-if="selected !== undefined"
       class="photo-preview"
       default-open
-      :src="items[selected].src"
+      :src="items[selected].original"
       :alt="items[selected].alt"
       close-label="关闭预览"
       zoom-in-label="放大"
@@ -82,14 +90,14 @@ const selected = ref<number>()
 <style scoped>
 .photo-row {
   display: flex;
-  gap: 18px;
+  gap: 22px;
   align-items: start;
 }
 figure {
   margin: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  gap: 8px;
+  gap: 15px;
   min-width: 0;
   flex: 1;
   width: 100%;
@@ -109,6 +117,15 @@ img {
   width: auto;
   height: auto;
   max-height: var(--photo-height);
+  filter: drop-shadow(0 12px 17px #0005);
+}
+@media screen and (prefers-reduced-motion: no-preference) {
+  button img {
+    transition: transform 300ms var(--settle);
+  }
+  button:is(:hover, :focus-visible) img {
+    transform: scale(1.022);
+  }
 }
 .film-image {
   --photo-height: 222px;
@@ -120,10 +137,19 @@ figcaption {
   user-select: text;
   cursor: text;
   font: 400 14px/1.35 var(--body);
+  color: var(--copy);
   text-align: center;
+  text-wrap: balance;
 }
 .film-image figcaption {
   color: var(--neoverse-color-text-primary);
+}
+.photo-overview {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  color: var(--accent);
+  font: 400 14px/1.35 var(--body);
 }
 button:focus-visible {
   outline: 2px solid var(--accent);

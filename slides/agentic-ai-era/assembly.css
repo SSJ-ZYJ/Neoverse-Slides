@@ -1,0 +1,570 @@
+/* Opening sequence and the two part dividers. */
+.slidev-layout.field-sheet:is([data-plate='meeting'], [data-part]) {
+  --body: 'XCA Sans', sans-serif;
+  --display: var(--body);
+  --copy: #ccd2e5;
+  --accent: #a9c6ff;
+  --edge: 72px;
+}
+
+.slidev-layout.field-sheet[data-part] {
+  .chapter-art img {
+    border-radius: 0;
+  }
+  .chapter-intro {
+    padding: var(--edge);
+  }
+  .chapter-intro h1 {
+    font: 700 58px / 1.2 var(--display);
+    letter-spacing: -0.035em;
+  }
+  .chapter-intro p {
+    margin-top: 18px;
+    font-size: 22px;
+    color: var(--copy);
+  }
+}
+
+.slidev-layout.field-sheet[data-plate='meeting'] {
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  padding: 42px var(--edge) 64px;
+  gap: 0;
+
+  &:not([data-scene='agenda'])::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--art) center / cover no-repeat;
+    transform-origin: var(--focus, center);
+    pointer-events: none;
+  }
+  .field-body h1 {
+    margin: 0 0 28px;
+    font: 700 43px / 1.2 var(--display);
+    letter-spacing: -0.035em;
+  }
+  .field-body :is(p, li) {
+    margin: 0;
+    color: var(--copy);
+  }
+  .field-body :is(ul, li) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .field-aside {
+    padding: 0;
+  }
+  strong {
+    font-weight: 700;
+  }
+  a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 5px;
+  }
+  &[data-scene='assembly'] {
+    --art: url('./assets/assembly-x.webp');
+    --focus: 74% 48%;
+    padding-block: 0;
+
+    .field-copy::before {
+      content: '';
+      position: absolute;
+      inset: 51px auto auto var(--edge);
+      width: 62px;
+      height: 35px;
+      mask: url('./assets/ca-mark.svg') center / contain no-repeat;
+      background: var(--ink);
+    }
+    h1 {
+      margin: 0;
+      font-size: 80px;
+      line-height: 1.22;
+      letter-spacing: -0.045em;
+    }
+    h1 span {
+      display: block;
+      margin-bottom: 10px;
+      font-size: 30px;
+      letter-spacing: -0.02em;
+    }
+    h1 small {
+      display: block;
+      margin-top: 18px;
+      font-size: 26px;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    h1 em {
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: #aecaff;
+    }
+    .field-copy p {
+      position: absolute;
+      bottom: 48px;
+      font-size: 16px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.035em;
+    }
+  }
+  &[data-scene='members'] {
+    --art: url('./assets/assembly-orbit.webp');
+    text-align: center;
+
+    h1 {
+      margin-bottom: 12px;
+      font-size: 26px;
+      letter-spacing: 0.08em;
+    }
+    h1 strong {
+      display: block;
+      padding-right: 0.08em;
+      margin-bottom: 20px;
+      background: linear-gradient(158deg, #fff 40%, #c4dcff 54%, #9d8aff 65%);
+      background-clip: text;
+      color: transparent;
+      font-size: 124px;
+      line-height: 1;
+      letter-spacing: -0.08em;
+    }
+    .field-copy p {
+      letter-spacing: 0.08em;
+      color: #b7c4e7;
+    }
+  }
+  &[data-scene='agenda'] {
+    .field-copy {
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      column-gap: 38px;
+      align-items: center;
+    }
+    h1 {
+      margin: 0;
+    }
+    .field-copy li {
+      color: var(--ink);
+    }
+  }
+  &[data-scene^='society'] {
+    --art: url('./assets/assembly-mark.webp');
+    --focus: 27% 49%;
+    padding: 0 var(--edge) 12px 56%;
+
+    h1 {
+      margin-bottom: 18px;
+      font-size: 47px;
+      letter-spacing: -0.025em;
+    }
+    .field-copy :is(ul, li) {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      color: #b7d9ff;
+      font-size: 19px;
+      letter-spacing: 0.1em;
+    }
+    li + li::before {
+      content: '';
+      width: 3px;
+      height: 3px;
+      border-radius: 50%;
+      background: #7889bc;
+    }
+    .field-copy p {
+      margin-top: 37px;
+      font-size: 20px;
+      line-height: 1.75;
+    }
+  }
+  &[data-scene='society-close'] {
+    padding-inline: 54% 3%;
+
+    .field-copy p {
+      margin-top: 22px;
+      font-family: 'Agentic Noto Serif', 'Agentic WenKai', serif;
+      font-weight: 500;
+      line-height: 1.65;
+    }
+    .field-copy strong {
+      color: var(--ink);
+      font-weight: inherit;
+    }
+    .field-copy code {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-size: 1em;
+      font-weight: 400;
+    }
+  }
+  &[data-scene='github'] {
+    --art: url('./assets/assembly-branch.webp');
+    --focus: 74% 47%;
+    --accent: #79e9ff;
+
+    .field-copy li {
+      margin-block: 17px;
+    }
+    .field-copy li strong {
+      display: inline-block;
+      margin-right: 16px;
+    }
+  }
+  &[data-scene='portal'] {
+    --art: url('./assets/assembly-portal.webp');
+    --focus: 26% 65%;
+    --accent: #c7b6ff;
+    --entry-opacity: 0;
+    padding-left: 55%;
+
+    h1 small {
+      color: var(--accent);
+      font-size: 22px;
+      letter-spacing: 0;
+    }
+    .field-copy h3 {
+      margin: 22px 0 5px;
+      font-weight: 700;
+      font-size: 21px;
+    }
+  }
+  .field-copy a:has(img) {
+    display: inline-flex;
+    align-items: center;
+    margin-top: 30px;
+    font-weight: 700;
+    vertical-align: top;
+    color: var(--ink);
+  }
+  .field-copy a img {
+    width: 111px;
+    height: 111px;
+    margin-right: 20px;
+    border-radius: 6px;
+  }
+  .field-copy :is(h3 a, a:has(img))::after {
+    content: '↗';
+    margin-left: 0.4em;
+    color: var(--accent);
+  }
+  &[data-scene^='oj-'] {
+    --light: #4478be;
+    --art:
+      radial-gradient(ellipse 59% 44% at 51% 64%, var(--light), transparent 93%),
+      radial-gradient(ellipse 56% 60% at 33% 52%, #1d1b48, transparent);
+
+    .field-body {
+      width: 100%;
+      max-width: 838px;
+      justify-self: center;
+    }
+    .field-heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 38px;
+    }
+    .field-heading small {
+      margin-left: 8px;
+      font-size: 20px;
+      color: var(--accent);
+      letter-spacing: 0;
+    }
+    .field-copy img {
+      display: block;
+      width: 100%;
+      border-radius: 16px;
+      box-shadow:
+        0 0 0 1px #ffffff70,
+        0 20px 48px #0006,
+        0 0 50px color-mix(in srgb, var(--light) 35%, transparent);
+    }
+  }
+  &[data-scene='oj-home'] {
+    --light: #3689ac;
+  }
+  &[data-scene='oj-leap'] {
+    --light: #397ad2;
+    --art:
+      radial-gradient(ellipse 29% 62% at 27% 47%, var(--light), transparent 85%),
+      radial-gradient(ellipse 52% 50% at 35% 73%, #31205d, transparent);
+
+    .field-split {
+      grid-template-columns: 42% 1fr;
+      column-gap: 8%;
+    }
+    .field-copy img {
+      width: 292px;
+      margin-inline: auto;
+    }
+    h1 {
+      margin-bottom: 28px;
+      line-height: 1.38;
+      font-variant-numeric: tabular-nums;
+    }
+    .leap-answer p strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 26px;
+      color: #8beddf;
+    }
+  }
+  &[data-scene='oj-activity'] {
+    --light: #258274;
+
+    .field-body {
+      max-width: 776px;
+    }
+    .field-heading {
+      margin-bottom: 16px;
+    }
+  }
+  &[data-scene='judge'] {
+    --art:
+      radial-gradient(ellipse 30% 51% at 27% 45%, #053d45, transparent 92%),
+      radial-gradient(ellipse 30% 51% at 73% 45%, #4a1628, transparent 92%);
+    text-align: center;
+
+    .field-split {
+      grid-template-columns: 1fr 1fr;
+      gap: 20px 36px;
+      padding-bottom: 40px;
+    }
+    h1 {
+      font-size: 37px;
+      margin-bottom: 10px;
+    }
+    .field-body h3 {
+      font: 700 30px / 1.3 var(--display);
+      letter-spacing: -0.035em;
+      margin: 0 0 8px;
+      color: #7df6df;
+    }
+    h3::before {
+      content: '';
+      display: block;
+      width: 206px;
+      height: 172px;
+      margin: 0 auto 8px;
+      background: url('./assets/assembly-accepted.webp') center / contain no-repeat;
+    }
+    .field-aside h3 {
+      color: #ff98a0;
+    }
+    .field-aside h3::before {
+      background-image: url('./assets/assembly-wrong.webp');
+    }
+    .field-heading .judge-prompt {
+      position: absolute;
+      inset: auto var(--edge) 75px;
+      font-size: 20px;
+      color: var(--ink);
+    }
+    &:not(:has(.slidev-vclick-hidden)) .field-copy {
+      opacity: 0.56;
+    }
+  }
+  &[data-scene='question'] {
+    --art: url('./assets/assembly-question.webp');
+    --focus: 25% 42%;
+    padding-left: 47%;
+
+    h1 {
+      margin-bottom: 14px;
+    }
+    .field-body .field-copy {
+      display: grid;
+      align-items: center;
+    }
+    .field-copy > * {
+      grid-area: 1 / 1;
+    }
+    .field-copy .vague-question {
+      width: fit-content;
+      position: relative;
+      color: #ffabb8;
+      font-size: 25px;
+      font-weight: 700;
+      margin: 28px 0;
+    }
+    .vague-question::after {
+      content: '';
+      position: absolute;
+      inset: 53% 0 auto;
+      height: 2px;
+      background: #ff779b;
+      transform-origin: left;
+    }
+    .field-copy:has(.question-case.slidev-vclick-hidden) {
+      translate: 0 97px;
+
+      .vague-question::after {
+        scale: 0 1;
+      }
+    }
+    .question-case ul {
+      display: flex;
+      gap: 48px;
+      margin-block: 17px 22px;
+    }
+    .question-case code {
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--ink);
+      font-size: 1em;
+    }
+    .question-case li code {
+      display: block;
+      font-size: 28px;
+      line-height: 1.25;
+    }
+    li:nth-child(2) code {
+      color: #77edd0;
+    }
+    li:last-child code {
+      color: #ff93ab;
+    }
+    .question-outro {
+      font-size: 26px;
+      font-weight: 700;
+    }
+    .field-copy .question-outro strong {
+      display: block;
+      margin-top: 12px;
+      color: var(--ink);
+      font: 700 60px / 1.2 var(--display);
+      letter-spacing: -0.035em;
+    }
+  }
+}
+
+/* Slidev keeps inactive pages mounted. Only the live page starts a build;
+   print, overview and reduced motion use the resting composition. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .slidev-page-active .field-steps[data-part] {
+    .chapter-art img {
+      transform-origin: 73% 48%;
+      animation: assembly-push 1040ms var(--settle) backwards;
+    }
+    .chapter-intro h1 {
+      animation: assembly-rise 660ms var(--settle) 120ms backwards;
+    }
+    .chapter-intro p {
+      animation: assembly-rise 590ms var(--settle) 270ms backwards;
+    }
+  }
+  .slidev-page-active .field-steps[data-plate='meeting'] {
+    &::before {
+      animation: assembly-focus 1080ms var(--settle) backwards;
+    }
+    .field-body h1,
+    :is(.field-copy, .field-aside, .field-heading, .question-example)
+      > p:not(.slidev-vclick-target),
+    .field-copy > ul li,
+    .field-copy > h3,
+    .field-aside > h3 {
+      animation: assembly-rise 610ms var(--settle) var(--cue, 180ms) backwards;
+    }
+    .field-body h1 {
+      --cue: 80ms;
+    }
+    .field-copy > ul li:nth-child(2),
+    :is(.field-copy, .field-aside) > p:last-child,
+    .field-aside > h3 {
+      --cue: 300ms;
+    }
+    .field-copy > ul li:nth-child(3),
+    .field-copy > :last-child:has(img) {
+      --cue: 420ms;
+    }
+    .field-copy > ul li:nth-child(4) {
+      --cue: 540ms;
+    }
+    &[data-scene='assembly'] {
+      h1 small {
+        animation: assembly-rise 650ms var(--settle) 210ms backwards;
+      }
+      .field-copy::before {
+        animation: assembly-draw 740ms var(--settle) backwards;
+      }
+    }
+    &[data-scene='members']::before,
+    .meeting-total svg {
+      animation: assembly-orbit 1250ms var(--settle) backwards;
+    }
+    &[data-scene^='society'] .field-copy > p {
+      --cue: 670ms;
+    }
+    &[data-scene^='oj-'] .field-copy img {
+      transform-origin: center bottom;
+      animation: oj-lift 820ms var(--settle) 150ms backwards;
+    }
+    &[data-scene='judge'] .field-copy {
+      transition: opacity 400ms ease;
+    }
+    &[data-scene='question'] {
+      .field-copy {
+        transition: translate 480ms var(--settle);
+      }
+      .vague-question::after {
+        transition: scale 310ms ease-out;
+      }
+      .question-case:not(.slidev-vclick-hidden) {
+        animation: assembly-rise 410ms var(--settle) 230ms backwards;
+      }
+      .field-copy > :not(.slidev-vclick-hidden) {
+        transition-delay: 260ms;
+      }
+      .question-outro:not(.slidev-vclick-hidden) strong {
+        animation: assembly-rise 520ms var(--settle) 380ms backwards;
+      }
+    }
+  }
+}
+
+@keyframes assembly-push {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes assembly-focus {
+  from {
+    opacity: var(--entry-opacity, 0.35);
+    scale: 1.09;
+  }
+}
+@keyframes oj-lift {
+  from {
+    transform: perspective(1100px) rotateX(6deg) scale(0.97);
+  }
+}
+@keyframes assembly-orbit {
+  from {
+    opacity: 0;
+    rotate: -21deg;
+    scale: 1.13;
+  }
+}
+@keyframes assembly-rise {
+  from {
+    opacity: 0;
+    translate: 0 18px;
+  }
+}
+@keyframes assembly-draw {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

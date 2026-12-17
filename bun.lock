@@ -45,6 +45,9 @@
         "@neoverse-ui/tailwind": "0.5.0",
         "@neoverse-ui/vue": "0.6.0",
       },
+      "devDependencies": {
+        "vite": "8.4.2",
+      },
     },
   },
   "overrides": {

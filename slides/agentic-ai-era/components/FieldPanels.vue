@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import { UiCard } from '@neoverse-ui/vue'
+import { h } from 'vue'
+import AiReply from './AiReply.vue'
 
 const marks = {
   stack: 'M3 7 12 3l9 4-9 4z M3 12l9 4 9-4 M3 17l9 4 9-4',
@@ -15,8 +17,16 @@ const marks = {
   browser: 'M2 5h20v14H2z M2 9h20 M5 7h.1 M8 7h.1 M12 12l5 2-2 1-1 2z',
 }
 
+const PanelText = ({ text }: { text: string }) => {
+  if (!text.includes('`')) return text
+  return text
+    .split(/`([^`]+)`/)
+    .map((part, i) => (i % 2 ? h('code', { class: 'field-inline-code' }, part) : part))
+}
+
 defineProps<{
   items: { mark: keyof typeof marks; label: string; title: string; detail: string }[]
+  replies?: boolean
 }>()
 </script>
 
@@ -30,8 +40,11 @@ defineProps<{
           </svg>
           {{ item.label }}
         </div>
-        <h3>{{ item.title }}</h3>
-        <p v-click="i || '+0'">{{ item.detail }}</p>
+        <h3><PanelText :text="item.title" /></h3>
+        <p v-click="i || '+0'">
+          <AiReply v-if="replies"><PanelText :text="item.detail" /></AiReply>
+          <PanelText v-else :text="item.detail" />
+        </p>
       </div>
     </UiCard>
   </div>
@@ -42,9 +55,16 @@ defineProps<{
   display: grid;
   grid-auto-flow: column;
   grid-auto-columns: minmax(0, 1fr);
-  gap: 18px;
+  grid-template-rows: auto auto 1fr;
+  column-gap: 18px;
   margin-block: 21px;
   --signal: var(--chapter-tone);
+}
+.field-panels > *,
+.panel-copy {
+  display: grid;
+  grid-row: 1 / -1;
+  grid-template-rows: subgrid;
 }
 .field-panels > :nth-child(2) {
   --signal: var(--neoverse-color-blue-300);
@@ -96,6 +116,13 @@ p {
   margin: 0;
   color: var(--copy);
   font: 17px/1.6 var(--body);
+}
+p:has(.field-inline-code) {
+  text-wrap: balance;
+}
+.panel-copy .ai-reply {
+  height: 100%;
+  align-content: center;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
   .field-steps .panel-copy:has(.slidev-vclick-hidden)::before {

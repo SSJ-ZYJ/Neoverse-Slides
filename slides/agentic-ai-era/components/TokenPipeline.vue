@@ -16,8 +16,10 @@ const pieces = ['展位', 'A', '-', '17']
       v-click="i || '+0'"
       class="station"
     >
-      <div class="label">{{ name }}</div>
       <div class="diagram" aria-hidden="true">
+        <svg v-if="i" class="link" viewBox="0 0 30 18">
+          <path d="M1 9h27m-7-7 7 7-7 7" pathLength="1" />
+        </svg>
         <svg v-if="i === 3" viewBox="0 0 180 108">
           <path
             class="return"
@@ -29,7 +31,7 @@ const pieces = ['展位', 'A', '-', '17']
           <text x="80" y="47">A</text>
           <path d="M107 40h16m-6-6 6 6-6 6" />
           <rect x="132" y="19" width="38" height="42" rx="6" class="next" />
-          <text x="151" y="47">?</text>
+          <text x="151" y="47" class="query">?</text>
         </svg>
         <svg v-else viewBox="0 0 180 108">
           <g
@@ -39,10 +41,10 @@ const pieces = ['展位', 'A', '-', '17']
             :style="{ '--index': j }"
           >
             <template v-if="i === 0">
-              <rect y="9" width="39" height="34" rx="6" />
-              <text x="19.5" y="32">{{ piece }}</text>
-              <path d="M20 48v13m-4-4 4 4 4-4" />
-              <text x="19.5" y="88" class="id">ID</text>
+              <rect y="9" width="39" height="36" rx="6" />
+              <text x="19.5" y="33">{{ piece }}</text>
+              <path d="M20 51v13m-4-4 4 4 4-4" />
+              <text x="19.5" y="91" class="id">ID</text>
             </template>
             <template v-else-if="i === 1">
               <rect
@@ -67,85 +69,138 @@ const pieces = ['展位', 'A', '-', '17']
         </svg>
       </div>
       <strong>{{ title }}</strong>
-      <div>{{ detail }}</div>
+      <div class="label">{{ name }}</div>
+      <div class="detail">{{ detail }}</div>
     </div>
   </div>
 </template>
 
 <style scoped>
 .pipeline {
+  --gap: 32px;
+  --shift: 0;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 36px;
-  margin: 26px 0 22px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  margin: 12px 0 18px;
+  text-align: center;
   font: 18px/1.5 var(--body);
   color: var(--copy);
 }
-.label {
-  font: 17px/1.5 var(--mono);
-  color: var(--chapter-tone);
+/* Center only the revealed stages, keeping the final column widths throughout. */
+.pipeline:has(.station:nth-child(4).slidev-vclick-hidden) {
+  --shift: 0.5;
+}
+.pipeline:has(.station:nth-child(3).slidev-vclick-hidden) {
+  --shift: 1;
+}
+.pipeline:has(.station:nth-child(2).slidev-vclick-hidden) {
+  --shift: 1.5;
+}
+.station:not(.slidev-vclick-hidden) {
+  transform: translateX(calc((100% + var(--gap)) * var(--shift)));
+}
+.station:not(.slidev-vclick-hidden) + .station.slidev-vclick-hidden {
+  transform: translateX(calc((100% + var(--gap)) * (var(--shift) - 0.5)));
+}
+.station {
+  --signal: color-mix(in srgb, var(--chapter-tone) 64%, var(--copy));
+  --title: var(--ink);
+}
+.station:has(+ .slidev-vclick-hidden),
+.station:last-child {
+  --signal: var(--chapter-tone);
+  --title: var(--chapter-tone);
+  --focus: 1;
 }
 .diagram {
   position: relative;
-  margin: 9px 0;
-  color: var(--chapter-tone);
-  background: linear-gradient(90deg, transparent, var(--tint), transparent);
+  isolation: isolate;
+  margin-bottom: 14px;
+  color: var(--signal);
 }
-.station + .station .diagram::before {
-  content: '⟶';
+.diagram::before {
+  content: '';
   position: absolute;
-  top: 50%;
-  left: -36px;
-  width: 36px;
-  text-align: center;
-  translate: 0 -50%;
-  font: 24px/1 var(--display);
+  inset: -18px -16px;
+  z-index: -1;
+  opacity: var(--focus, 0);
+  background: radial-gradient(ellipse, var(--highlight), transparent 70%);
 }
 svg {
   display: block;
+  width: 100%;
+  max-width: 200px;
   margin: auto;
-  width: 180px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.6;
+}
+.link {
+  position: absolute;
+  top: 50%;
+  right: 100%;
+  translate: 0 -50%;
+  width: var(--gap);
 }
 rect {
   fill: var(--tint);
-  stroke: var(--highlight);
+  stroke: color-mix(in srgb, currentColor 44%, var(--rule));
+  stroke-width: 1;
 }
 .cell {
   fill: currentColor;
+  stroke: none;
 }
 text {
   fill: var(--ink);
   text-anchor: middle;
   stroke: none;
-  font: 17px var(--mono);
+  font: 700 17px var(--body);
 }
-.id {
+.id,
+.query {
   fill: currentColor;
+  font-family: var(--mono);
 }
 .next {
+  fill: var(--highlight);
   stroke: currentColor;
   stroke-dasharray: 4 3;
 }
 strong {
   display: block;
-  margin-bottom: 8px;
-  color: var(--ink);
-  font: 550 21px/1.5 var(--display);
+  color: var(--title);
+  font: 24px/1.3 var(--display);
+}
+.label {
+  margin: 2px 0 10px;
+  font: 17px/1.35 var(--mono);
+}
+.detail {
+  text-wrap: balance;
 }
 @media screen and (prefers-reduced-motion: no-preference) {
-  .field-steps .station:not(.slidev-vclick-hidden) :is(g, .id) {
-    animation: assemble 420ms ease-out backwards;
-    animation-delay: calc(var(--index) * 70ms);
+  .slidev-page-active .field-steps .diagram::before {
+    transition: opacity 400ms var(--settle);
   }
-  .field-steps .station:first-child .id {
-    animation-delay: calc(300ms + var(--index) * 70ms);
+  .slidev-page-active .field-steps .station:not(.slidev-vclick-hidden) {
+    transition:
+      transform 520ms var(--settle),
+      opacity 360ms var(--settle) 160ms;
   }
-  .field-steps .station:not(.slidev-vclick-hidden) .return {
+  .slidev-page-active .field-steps .station:not(.slidev-vclick-hidden) :is(g, .id) {
+    animation: assemble 400ms var(--settle) backwards;
+    animation-delay: calc(150ms + var(--index) * 60ms);
+  }
+  .slidev-page-active .field-steps .station:first-child .id {
+    animation-delay: calc(340ms + var(--index) * 60ms);
+  }
+  .slidev-page-active .field-steps .station:not(.slidev-vclick-hidden) :is(.return, .link path) {
     stroke-dasharray: 1;
-    animation: loop 800ms 200ms ease-in-out backwards;
+    animation: loop 540ms 180ms var(--settle) backwards;
   }
 }
 @keyframes assemble {

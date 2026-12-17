@@ -110,12 +110,7 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
 
 <style scoped>
 .export-evidence {
-  --good: #78f5c6;
-  --bad: #ff998e;
-  --line: color-mix(in srgb, var(--copy) 25%, transparent);
-  width: 100%;
-  height: 352px;
-  margin: 0;
+  --pair-width: min(40%, 380px);
   color: var(--ink);
   font: 18px/1.4 var(--body);
 }
@@ -126,7 +121,7 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
 .sample {
   position: absolute;
   top: 0;
-  width: calc((100% - 64px) / 3);
+  width: calc((100% - 80px) / 3);
 }
 .sample[data-source='A'] {
   left: 0;
@@ -139,31 +134,28 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
   right: 0;
 }
 .pair .sample[data-source='A'] {
-  left: calc(25% - 176px);
-  width: 352px;
+  left: calc(25% - var(--pair-width) / 2);
+  width: var(--pair-width);
 }
 .pair .sample[data-source='B'] {
   left: 75%;
-  width: 352px;
+  width: var(--pair-width);
 }
 .heading {
   display: flex;
   align-items: center;
   justify-content: space-between;
   height: 42px;
-  font-size: 19px;
-  font-weight: 600;
+  font: 700 20px/1.3 var(--display);
 }
 .heading a {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   color: var(--ink);
-  font: 600 18px/1.4 var(--mono);
   text-decoration: none;
 }
-.heading a:hover,
-.heading a:focus-visible {
+.heading a:is(:hover, :focus-visible) {
   color: var(--chapter-tone);
   text-decoration: underline;
   text-underline-offset: 4px;
@@ -175,74 +167,34 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
   stroke-linejoin: round;
 }
 .heading svg {
-  width: 17px;
+  width: 18px;
   stroke-width: 2;
   color: var(--chapter-tone);
 }
 .sample,
 .field {
-  --signal: var(--bad);
+  --signal: var(--danger);
 }
 .pass {
-  --signal: var(--good);
+  --signal: var(--success);
 }
 .verdict {
-  color: var(--signal);
-}
-.spotlight .verdict {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 2px 9px;
-  border: 1px solid color-mix(in srgb, var(--signal) 42%, transparent);
-  border-radius: var(--neoverse-radius-pill);
-  background: color-mix(in srgb, var(--signal) 12%, var(--sheet));
+  gap: 5px;
+  color: var(--signal);
+  font-size: 18px;
 }
 .verdict svg {
-  width: 16px;
+  width: 22px;
   color: inherit;
-}
-.spotlight .sample {
-  isolation: isolate;
-  height: 100%;
-}
-.spotlight .sample::before {
-  position: absolute;
-  z-index: -1;
-  inset: -3px -10px -4px;
-  border: 1px solid color-mix(in srgb, var(--signal) 40%, transparent);
-  border-radius: var(--neoverse-radius-md);
-  pointer-events: none;
-  content: '';
-}
-.spotlight .sample.pass::before {
-  border-color: var(--good);
-  background: color-mix(in srgb, var(--good) 8%, transparent);
-  box-shadow: 0 0 24px color-mix(in srgb, var(--good) 18%, transparent);
-}
-.spotlight .sample:not(.pass) {
-  --veil: color-mix(in srgb, var(--sheet) 72%, transparent);
-}
-.spotlight .sample:not(.pass) :is(.crop, .blank)::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  content: '';
-}
-.spotlight .sample:not(.pass) .crop::after {
-  border-radius: var(--neoverse-radius-md);
-  background: var(--veil);
-}
-.spotlight .sample:not(.pass) .blank::after {
-  background: linear-gradient(-135deg, transparent var(--paper-cut), var(--veil) var(--paper-cut));
-}
-.spotlight .sample:not(.pass) .field.pass {
-  opacity: 0.68;
+  stroke-width: 2.5;
 }
 .crop,
 .blank {
   position: relative;
   height: 76px;
+  filter: drop-shadow(0 10px 17px #0005);
 }
 .visual .crop {
   height: 246px;
@@ -253,6 +205,7 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
   height: 100%;
   object-fit: cover;
   object-position: center bottom;
+  border-radius: 4px;
 }
 .focus {
   position: absolute;
@@ -263,18 +216,18 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
   stroke-width: 8;
 }
 .blank {
-  --paper-cut: 18.4px;
+  border-radius: 4px;
   background:
     linear-gradient(45deg, #c8d8dd 50%, transparent 50%) top right / 26px 26px no-repeat,
-    linear-gradient(-135deg, transparent var(--paper-cut), #faf9f4 var(--paper-cut));
+    linear-gradient(-135deg, transparent 18.4px, #faf9f4 18.4px);
 }
 .comparison {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: 46px;
+  width: 48px;
   color: var(--chapter-tone);
-  stroke-width: 3;
+  stroke-width: 3.6;
   transform: translate(-50%, -50%);
 }
 .extraction {
@@ -284,47 +237,55 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
 }
 .field {
   display: grid;
-  grid-template-columns: 67px 1fr 22px;
+  grid-template-columns: 74px 1fr 22px;
   align-items: center;
   box-sizing: border-box;
   height: 40px;
 }
-.field + .field {
-  border-top: 1px solid var(--line);
+.field:nth-child(3) {
+  border-top: 1px solid var(--rule);
 }
 .key {
   color: var(--copy);
-  font-size: 16px;
+  font-size: 17px;
 }
 .value {
-  font-family: var(--mono), var(--body);
+  font-family: var(--mono);
 }
 .field.checked .value,
 .field svg {
   color: var(--signal);
 }
 .field svg {
-  width: 22px;
-  stroke-width: 2.5;
+  width: 21px;
+  stroke-width: 2.4;
+}
+.spotlight .sample.pass .crop {
+  border-radius: 4px;
+  box-shadow:
+    0 0 0 2px var(--signal),
+    0 0 42px color-mix(in srgb, var(--signal) 34%, transparent);
+}
+.spotlight .sample.pass .verdict {
+  font-size: 21px;
+}
+.spotlight .sample:not(.pass) :is(.crop, .blank) {
+  opacity: 0.52;
+}
+.spotlight .sample:not(.pass) .field.pass {
+  opacity: 0.74;
 }
 .criterion {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 18px;
+  gap: 20px;
   height: 64px;
-  font-size: 20px;
+  font-size: 21px;
 }
 .criterion span {
   color: var(--chapter-tone);
-  font-weight: 600;
-}
-.criterion::before,
-.criterion::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--line);
+  font-weight: 700;
 }
 .visual .slash,
 .field:not(.checked) svg,
@@ -334,61 +295,52 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
   opacity: 0;
   visibility: hidden;
 }
-.visual .extraction,
-.pair .sample[data-source='blank'] {
-  transform: translateY(8px);
-}
-@media (prefers-reduced-motion: no-preference) {
-  .sample {
+@media screen and (prefers-reduced-motion: no-preference) {
+  .field-steps .sample {
     transition:
-      left 300ms ease,
-      width 300ms ease;
+      left 420ms var(--settle),
+      width 420ms var(--settle);
   }
-  .crop {
-    transition: height 280ms ease;
-  }
-  .extraction,
-  .sample[data-source='blank'] {
+  .field-steps .crop {
     transition:
-      opacity 180ms 140ms,
-      transform 180ms 140ms,
-      visibility 0s 140ms;
+      height 360ms var(--settle),
+      opacity 320ms ease,
+      box-shadow 400ms ease;
   }
-  .visual .extraction,
-  .pair .sample[data-source='blank'] {
+  .field-steps .extraction,
+  .field-steps .sample[data-source='blank'] {
     transition:
-      opacity 100ms,
-      transform 100ms,
-      visibility 0s 100ms;
+      opacity 250ms 160ms,
+      translate 320ms var(--settle) 160ms,
+      visibility 0s 160ms;
   }
-  .comparison,
-  .slash,
-  .field svg,
-  .value,
-  .verdict {
+  .field-steps .visual .extraction,
+  .field-steps .pair .sample[data-source='blank'] {
+    translate: 0 10px;
     transition:
-      opacity 180ms,
-      color 180ms;
+      opacity 120ms,
+      translate 120ms,
+      visibility 0s 120ms;
   }
-  .slidev-page-active .field-steps .spotlight .sample:not(.pass) :is(.crop, .blank)::after {
-    animation: verdict-veil 420ms ease-out backwards;
+  .field-steps .comparison,
+  .field-steps .slash,
+  .field-steps .field svg,
+  .field-steps .field,
+  .field-steps .value,
+  .field-steps .verdict,
+  .field-steps .blank {
+    transition:
+      opacity 240ms,
+      color 240ms;
   }
-  .slidev-page-active .field-steps .spotlight .sample::before,
   .slidev-page-active .field-steps .spotlight .verdict svg {
-    animation: verdict-in 260ms 100ms ease-out backwards;
-  }
-}
-@keyframes verdict-veil {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0);
+    animation: verdict-in 400ms var(--settle) backwards;
   }
 }
 @keyframes verdict-in {
   from {
     opacity: 0;
+    transform: scale(0.6);
   }
 }
 </style>

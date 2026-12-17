@@ -21,10 +21,24 @@
  * https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400&text=一上下不业为也事于产仅作例具决分切别力原取可味品响图型境大始实对工张影意执措放文是曲查核格案档梗模比测点环用的研示究等线络网翻能行言识话语调趣较辞逐部阅际风，…
  * License: public/fonts/OFL-Noto-Serif-SC.txt
  *
- * Opening title and credit: Noto Sans SC v41, Medium and SemiBold subsets.
- * https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500;600&text=欢迎来到时代Agentic%20AIXCAShenshijun
+ * Assembly: Noto Sans CJK SC 2.004 Regular and Bold, subset to the opening sequence.
+ * https://github.com/notofonts/noto-cjk/tree/Sans2.004/Sans/OTF/SimplifiedChinese
  * License: public/fonts/OFL-Noto-Sans-SC.txt
  */
+
+@font-face {
+  font-family: 'XCA Sans';
+  src: url('/fonts/xca-sans-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'XCA Sans';
+  src: url('/fonts/xca-sans-bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Maple Mono NF CN';
@@ -39,22 +53,6 @@
   src: url('/fonts/noto-serif-sc-footnotes-400.woff2') format('woff2');
   font-style: normal;
   font-weight: 400;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Agentic Title';
-  src: url('/fonts/noto-sans-sc-title-500.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 500;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Agentic Title';
-  src: url('/fonts/noto-sans-sc-title-600.ttf') format('truetype');
-  font-style: normal;
-  font-weight: 600;
   font-display: swap;
 }
 
