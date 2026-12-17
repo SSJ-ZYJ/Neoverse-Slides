@@ -44,14 +44,16 @@
     "@neoverse-ui/overlay-runtime": "0.5.0",
     "@neoverse-ui/tokens": "0.5.0",
     "@neoverse-ui/vue": "0.6.0",
-    "@slidev/cli": "53.2.1",
-    "@slidev/parser": "53.2.1",
-    "gray-matter": "4.0.3",
+    "@slidev/addon-comark": "53.5.1",
+    "@slidev/cli": "53.5.1",
+    "@slidev/parser": "53.5.1",
     "get-port-please": "3.2.0",
+    "gray-matter": "4.0.3",
     "pele": "1.13.0",
     "playwright-chromium": "1.66.0",
-    "prettier": "3.10.2",
+    "prettier": "3.10.3",
     "prettier-plugin-slidev": "1.0.5",
+    "slidev-check": "2.3.2",
     "slidev-theme-neoverse": "workspace:*"
   }
 }
