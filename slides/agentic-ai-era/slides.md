@@ -47,7 +47,7 @@ plate: meeting
 scene: agenda
 footnote: '各部分时间可能会随分享进度动态调整，具体请以实际安排为准.'
 agenda:
-  - [学社与工具, 30]
+  - [关于学社与未来目标, 30]
   - [休息, 5]
   - [Agentic AI 技术分享, 75]
   - [机动时间, 10]
@@ -63,7 +63,7 @@ plate: chapter
 footer: false
 ---
 
-# 学社与工具
+# 关于学社与未来目标
 
 XCA · Collinor
 
@@ -230,17 +230,15 @@ footnote: '参考 Eric S. Raymond、Rick Moen · [《提问的智慧》中文译
 
 先查已有资料与文档，再给出能让人复现的案例。
 
-<p class="vague-question">“为什么又 WA 了？”</p>
+<p class="vague-question">“为什么会抽搐？”</p>
 
 <div v-click="1" class="question-case">
 
-题目要求找出数组里的最大值。
+固定摄像机后，角色还抽搐吗？
 
-- 输入 `[-3]`
-- 预期 `-3`
-- 实际 `0`
+角色坐标与平台之间有什么关系？
 
-我打印了读入的值，确认是 `-3`。下一步该检查什么？
+固定屏幕刷新率，现象是否有缓解？
 
 </div>
 </div>
