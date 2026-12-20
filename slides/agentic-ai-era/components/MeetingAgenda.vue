@@ -32,7 +32,7 @@ const schedule = computed(() => {
     </li>
   </ul>
   <div class="meeting-total">
-    <svg aria-hidden="true" viewBox="-240 -240 480 480" fill="none">
+    <svg aria-hidden="true" viewBox="-240 -240 480 480" fill="none" data-slidev-check-ignore>
       <!-- pathLength makes one dash unit equal to one minute. -->
       <circle r="140" stroke="#343b61" />
       <circle r="145" stroke="#59608e" :pathLength="schedule.total" stroke-dasharray=".16 .84" />

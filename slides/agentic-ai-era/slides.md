@@ -25,6 +25,11 @@ fonts:
   provider: none
 comark: true
 twoslash: false
+slidevCheck:
+  # 脚注 12px 中的上标按 0.68em 渲染为约 8.2px，是版面设计的一部分。
+  min-font-size: [warn, { min: 8 }]
+  # 时间线一页承载 7 组模型与 Agent 对照，正文长度按 550 字控制。
+  max-body-characters: [warn, { max: 550 }]
 ---
 
 # <span>XCA 计算机学社</span>社团大会<small>兼 <em>Agentic AI</em> 时代技术分享会</small>
@@ -47,7 +52,7 @@ plate: meeting
 scene: agenda
 footnote: '各部分时间可能会随分享进度动态调整，具体请以实际安排为准.'
 agenda:
-  - [学社与工具, 30]
+  - [关于学社与未来目标, 30]
   - [休息, 5]
   - [Agentic AI 技术分享, 75]
   - [机动时间, 10]
@@ -63,7 +68,7 @@ plate: chapter
 footer: false
 ---
 
-# 学社与工具
+# 关于学社与未来目标
 
 XCA · Collinor
 
@@ -230,17 +235,15 @@ footnote: '参考 Eric S. Raymond、Rick Moen · [《提问的智慧》中文译
 
 先查已有资料与文档，再给出能让人复现的案例。
 
-<p class="vague-question">“为什么又 WA 了？”</p>
+<p class="vague-question">“为什么会抽搐？”</p>
 
 <div v-click="1" class="question-case">
 
-题目要求找出数组里的最大值。
+固定摄像机后，角色还抽搐吗？
 
-- 输入 `[-3]`
-- 预期 `-3`
-- 实际 `0`
+角色坐标与平台之间有什么关系？
 
-我打印了读入的值，确认是 `-3`。下一步该检查什么？
+固定屏幕刷新率，现象是否有缓解？
 
 </div>
 </div>
@@ -336,26 +339,25 @@ milestones:
 
 ---
 chapter: 1
-eyebrow: '国产 Agent · 社团巡礼周'
-footnote: '截至 12 月 15 日，DeepSeek Harness 最新版本为开发者预览版 · [v0.3.0-rc.2](https://github.com/deepseek-ai/deepseek-harness/releases/tag/dsh-v0.3.0-rc.2)'
+eyebrow: '2025—2026 · 四次发布'
 ---
 
-# 做一份能搜索的作品目录，模型还缺什么？
+# 再看国产 Agent 产品的发展
 
 <v-clicks at="+0">
 
-| 产品或框架 | 接入什么 | 用在作品目录上 |
+| 时间 | 发布节点 | 首发亮点 |
 | --- | --- | --- |
-| [腾讯 WorkBuddy](https://www.workbuddy.cn/docs/workbuddy/From-Beginner-to-Expert-Guide/Function-Description/Knowledge-Base/Tencent-Doc) | 腾讯文档 | 从已授权的报名表中，只提取作品名和展位号。 |
-| [Qoder](https://docs.qoder.com/zh/qoder/quickstart) | 代码仓库、终端 | 给目录加上按作品名搜索的功能，运行测试。 |
-| [TRAE](https://docs.trae.ai/ide/browser-use?_lang=zh) | 浏览器 | 搜「失物招领地图」，核对展位是不是 A-17。 |
-| [DeepSeek Harness](https://www.deepseek.com/harness/zh/)<sup class="field-note-ref">*</sup> | 模型、工具、沙箱插件 | 自己搭一个 Agent，在沙箱里跑目录测试。 |
+| 2025.01.20 | [TRAE 国际版上线](https://www.ithome.com/0/825/963.htm) | 在编辑器里免费使用 GPT-4o 和 Claude 3.5 Sonnet |
+| 2025.08.21 | [Qoder 发布](https://qoder.com/blog/quest-mode) | Quest 模式：先确认方案，再让 Agent 在后台写代码 |
+| 2026.03.09 | [腾讯 WorkBuddy 公测](https://www.cs.com.cn/ssgs/gsxw/202603/t20260309_6540450.html) | 用手机发一条企业微信消息，电脑就能接任务 |
+| 2026.08.13 | [DeepSeek Harness v0.1 开源](https://www.thepaper.cn/newsDetail_forward_33783308) | 「一切皆插件」：模型、工具和沙箱都能自由替换 |
 
 </v-clicks>
 
-<v-click at="3">
+<v-click at="4">
 
-> 如果模型只能发消息，谁来点「搜索」，再把结果告诉它？
+> 把时间拨回 2022 年。GPT 写出一条命令，谁来执行？
 
 </v-click>
 
@@ -381,13 +383,13 @@ photos:
 
 ::default::
 
-那时候 GPT 会修一个 Bug，就够让人震惊瘫坐了。
-
 模型发出 `ls`，我们扮演 Linux 终端，把目录列表打回聊天框。
+
+那时候 GPT 会修一个 Bug，就足以让人震惊瘫坐了。
 
 <v-click>
 
-**命令是模型写的，观察结果是人提供的。**
+<AiReply>命令是模型写的，观察结果是人提供的。</AiReply>
 
 </v-click>
 
@@ -1164,25 +1166,22 @@ panels:
 
 ---
 chapter: 4
-eyebrow: '开发环境 · 一种接入方式'
+eyebrow: '接口图谱'
 ---
 
-# 只发一个链接，Agent 怎么读到任务？
+# 从 LSP 到 A2A
 
-在编辑器里告诉 Agent：「按这条 Issue，给作品目录加个公开版导出。」
+<v-clicks at="+0" :every="2">
 
-```mermaid
-flowchart LR
-  E(编辑器) -->|LSP · 查定义| L(语言服务器 clangd)
-  E -->|ACP · 交任务| A(Coding Agent)
-  A -->|MCP · 读 Issue| R(仓库服务)
-```
+| 协议 | 两端 | 一个典型请求 |
+| --- | --- | --- |
+| LSP | 编辑器 ↔ 语言服务 | 跳到字段筛选函数的定义 |
+| DAP | 编辑器 ↔ 调试适配器 | 在断点查看交给排版的字段 |
+| **MCP** | AI 应用 ↔ 工具或资源服务 | 从获授权的仓库服务读取 Issue |
+| **ACP** | 客户端 ↔ Coding Agent | 交付导出任务，接收进度与权限请求 |
+| A2A | Agent 系统 ↔ 另一 Agent 系统 | 委托独立审查，收回状态与结果 |
 
-<v-click>
-
-> **Issue 示例**　把联系方式藏起来，做一份能发到群里的目录。
-
-</v-click>
+</v-clicks>
 
 ---
 chapter: 4
@@ -1493,7 +1492,7 @@ footnote: '演示用预制样张。两次下载的文件名相同，卡片展示
 
 ::default::
 
-### 防御性编程：拦住异常输入
+### 防御性编程：阻挡异常输入
 
 作品名、展位号各测 6 种异常：  
 缺字段、`null`、空串、全空格、数字、数组。
@@ -1610,7 +1609,7 @@ eyebrow: '合并条件'
 plate: track
 ---
 
-# 让失败的检查真的能拦住合并 —— CI/CD
+# 让失败的检查真的能阻挡合并 —— CI/CD
 
 1. **本地** Git Hook 尽早提示格式和静态问题。
 2. **拉取请求** CI 在干净环境构建，跑单元、集成和关键流程的端到端测试。
@@ -1618,7 +1617,7 @@ plate: track
 
 <v-click>
 
-> 把「导出公开版」的 **E2E 测试**列为必要检查。下载到旧版就拦住合并。
+> 把「导出公开版」的 **E2E 测试**列为必要检查。下载到旧版就阻挡合并。
 
 </v-click>
 
@@ -1692,7 +1691,7 @@ Anthropic 和 OpenAI 的研究人员在测试新模型时，分别发现了部�
 
 ~~数年后~~ → **2027 年上半年** <span>关键系统更早迁移</span> {.migration-shift}
 
-<AiReply>假如学社门户今晚更换签名算法，**明早大家还得重新登录吗？**</AiReply>
+<AiReply>假如学社门户今晚更换签名算法，**明早大家还需要重新登录吗？**</AiReply>
 
 ---
 chapter: 6

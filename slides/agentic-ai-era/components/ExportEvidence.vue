@@ -67,7 +67,7 @@ const samples = [inspect('A', textA), inspect('B', textB), inspect('blank', '')]
 
         <div v-if="sample.href" class="crop">
           <img :src="preview" :alt="`PDF ${sample.id} 页底：展位 A-17，联系信息处有黑框`" />
-          <svg class="focus" viewBox="0 0 1261 150" aria-hidden="true">
+          <svg class="focus" viewBox="0 0 1261 150" aria-hidden="true" data-slidev-check-ignore>
             <path d="M615 12h-48v48m0 20v48h48m519 0h48V80m0-20V12h-48" />
           </svg>
         </div>
